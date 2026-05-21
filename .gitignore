@@ -1,0 +1,15 @@
+# Python files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+ENV/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large dataset (optional, but keep sample JSON for frontend)
+# Historial_de_Multas_reportados_en_el_SIMIT_-_FCM_20260514.csv

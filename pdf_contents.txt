@@ -1,0 +1,2164 @@
+
+
+==================================================
+FILE: Consultas_NoSQL.pdf
+==================================================
+
+Total Pages: 2
+
+--- Page 1 ---
+ 
+ 
+ 
+ 
+ 
+
+--- Page 2 ---
+ 
+ 
+ 
+
+
+
+==================================================
+FILE: Contexto inicial.pdf
+==================================================
+
+Total Pages: 1
+
+--- Page 1 ---
+Nuestro proyecto se desarrolla en el contexto de la gestión nacional de comparendos e 
+infracciones de tránsito en Colombia, tomando como referencia la información reportada por 
+el Sistema Integrado de Información sobre Multas y Sanciones por Infracciones d e Tránsito 
+(SIMIT), administrado por la Federación Colombiana de Municipios. 
+El SIMIT tiene como función centralizar y administrar la información relacionada con multas 
+y sanciones de tránsito registradas en diferentes municipios y departamentos del país, 
+permitiendo a las entidades territoriales realizar procesos de consulta, seguimiento y control 
+sobre los comparendos emitidos. 
+Según cifras del RUNT, el parque automotor colombiano supera los 21.3 millones de 
+vehículos en Colombia, el aumento constante de la movilidad urbana genera un incremento 
+significativo en la cantidad de infracciones registradas cada año, lo que ha llevado a las 
+entidades de tránsito a gestionar millones de registros asociados a comparendos y recaudo. 
+Dentro de la información administ rada por el sistema se encuentran datos relacionados con 
+la placa del vehículo, fecha de la multa, valor económico de la sanción, ciudad, departamento, 
+vigencia y estado de pago del comparendo. Estos datos permiten a las entidades realizar 
+seguimiento al c omportamiento del recaudo, monitorear obligaciones pendientes y apoyar 
+procesos administrativos asociados al control del tránsito y cumplimiento de las normas 
+viales. 
+Debido al alto volumen de información y a la distribución geográfica de los registros a nivel 
+nacional, resulta fundamental contar con herramientas tecnológicas que permitan almacenar, 
+procesar y consultar los datos de manera eficiente, garantizando la disponibilidad y utilidad 
+de la información para la toma de decisiones. 
+ 
+
+
+==================================================
+FILE: Contexto legal, ético y de calidad.pdf
+==================================================
+
+Total Pages: 2
+
+--- Page 1 ---
+1. Base Legal y Normativa Nacional 
+En Colombia, una de las leyes más importantes que aplica a este proyecto es la Ley 1581 de 
+2012, que establece las reglas generales para proteger los datos personales y define principios 
+como legalidad, finalidad, transparencia, seguridad y confidencialidad en el manejo de la 
+información. Aunque la base de datos del SIMIT que se usa en el proyecto no tiene 
+directamente nombres o números de cédula, sí maneja información que podría permitir 
+identificar a una persona de forma indirecta, usando variables como la placa del vehículo, la 
+ciudad, la fecha de la infracción o el historial de pa gos. Por eso, la propuesta incluye 
+mecanismos para restringir el acceso y controlar quién puede consultar la información. 
+También está el Decreto 1377 de 2013 , que complementa la Ley 1581 y da lineamientos 
+sobre cómo autorizar y manejar correctamente los d atos personales. Para este proyecto, eso 
+significa que la información solo puede usarse con fines académicos, analíticos y de mejora 
+tecnológica, sin compartirla ni usarla para otros propósitos. Además, se propone implementar 
+mecanismos de seguimiento y au ditoría para registrar quién accede, modifica o consulta la 
+base de datos. 
+Otra ley relevante es la Ley 1266 de 2008, conocida como Ley de Habeas Data, que regula 
+el manejo de información financiera y de obligaciones económicas. Aunque las multas de 
+tránsito no son exactamente información bancaria, sí representan deudas asociadas a 
+ciudadanos, por lo que es importante garantizar que esa información sea exacta, esté 
+actualizada, tenga circulación restringida y pueda corregirse si hay errores. 
+Por último, la Ley 527 de 1999  reconoce que los sistemas digitales y el almacenamiento 
+electrónico de información tienen validez legal, lo cual se conecta con la necesidad de 
+garantizar que los datos sean íntegros, estén disponibles y sean auténticos. Por eso, el 
+proyecto contempla medidas como copias de seguridad automáticas, almacenamiento seguro 
+en la nube, control de accesos y planes de recuperación ante fallos. 
+2. Estándares Internacionales y Privacidad desde el Diseño 
+A nivel in ternacional, se toma como referencia el Reglamento General de Protección de 
+Datos (GDPR), que es uno de los estándares más reconocidos en el mundo en cuanto al tema 
+de la privacidad. Aunque en Colombia no es obligatorio para este caso, sus principios sirven 
+como guía de buenas prácticas. Entre ellos están: usar solo los datos estrictamente necesarios, 
+pensar en la privacidad desde el momento en que se diseña el sistema, ser transparentes sobre 
+cómo se procesa la información y ser responsables cuando se manejan grandes volúmenes de 
+datos. Por eso, el proyecto busca limitar el uso de información solo a las variables necesarias 
+para el análisis, evitando exponer datos que no sean útiles. 
+ 
+3. Consideraciones Éticas, Sesgos y Explicabilidad 
+--- Page 2 ---
+Desde el punto de vista ético, trabajar con datos masivos sobre infracciones trae riesgos 
+importantes relacionados con privacidad, vigilancia y sesgos en el análisis. 
+• Riesgo de reidentificación:  Aunque los datos parecen anónimos, combinar var ias 
+variables (como placa, ciudad y fecha) podría permitir identificar a una persona. Esto 
+es especialmente delicado dado el nivel de detalle geográfico de los datos. 
+• Sesgos discriminatorios: Existe el riesgo de sacar conclusiones injustas sobre ciertas 
+ciudades o regiones, atribuyéndoles más infracciones sin tener en cuenta factores 
+externos como la densidad poblacional o el estado de la infraestructura vial. Un mal 
+uso de esta información podría llevar a perfilar automáticamente a personas o 
+comunidades de forma injusta. Por eso, se promueve un uso responsable de los datos 
+que evite ese tipo de conclusiones. 
+• Explicabilidad: Se garantiza que el sistema sea explicable. Cualquier persona que 
+aparezca en un análisis tiene derecho a saber exactamente qué variables usó el sistema 
+para calcular su situación, evitando que las decisiones se tomen con base en modelos 
+que nadie entiende. 
+ 
+4. Estándares de Calidad y Políticas de Uso 
+En cuanto a calidad y seguridad de la información, el proyecto toma como referencia el 
+estándar ISO/IEC 27001 , que se enfoca en proteger la información y garantizar que sea 
+confidencial, íntegra y esté siempre disponible, tanto en el Data Lake como en las bases de 
+datos en la nube. 
+También se siguen los lineamientos del estándar ISO/IEC 25012 sobre Calidad de Datos, que 
+busca que los registros sean exactos, consistentes y com pletos. Esto se refleja, por ejemplo, 
+en los procesos de limpieza y normalización que se hicieron en SQL, como unificar los 
+nombres de ciudades bajo un mismo formato, lo cual es clave para evitar cobros erróneos por 
+registros duplicados o mal escritos. 
+Política de uso y retención:  Para cumplir con los principios legales de temporalidad de la 
+información, los datos históricos de multas ya pagadas serán eliminados periódicamente de 
+la caché de lectura rápida (NoSQL) una vez dejen de ser relevantes operativame nte. Esto 
+también ayuda a reducir los costos de almacenamiento. 
+ 
+
+
+==================================================
+FILE: Descripción Reglas de Negocio.pdf
+==================================================
+
+Total Pages: 1
+
+--- Page 1 ---
+• Estandarización Geográfica: Todos los nombres de ciudades y departamentos deben 
+registrarse en mayúsculas sostenidas. Cualquier variación del nombre de la capital 
+(ej. Bogota, Bogotá) debe homologarse obligatoriamente a 'BOGOTA D.C.' para 
+mantener la calidad de los datos y evitar duplicidades en los rankings analíticos. 
+ 
+• Integridad del Valor de Multa: El valor económico de cualquier comparendo 
+(VALOR_MULTA) debe ser siempre un número entero positivo mayor o igual a 
+cero. El sistema de base de datos rechazará automáticamente cualquier intento de 
+registrar montos negativos. 
+ 
+• Privacidad y Enmascaramiento de Placas: En cumplimiento de la Ley 1581 de 
+protección de datos, para cualquier consulta pública o extracción analítica, los últimos 
+tres caracteres de la placa vehicular deben estar siempre enmascarados con asteriscos 
+(ej. MIK***). 
+ 
+• Consolidación de Historial (NoSQL): Independientemente del número de 
+infracciones asociadas a un vehículo, el sistema de caché rápida en la nube agrupará 
+todas las multas en un único "documento anidado" bajo la llave principal de la placa, 
+garantizando tiempos de lectura ultrarrápidos para el portal ciudadano. 
+ 
+• Estado Binario de Pagos: El estado de pago de una infracción debe ser estrictamente 
+binario. En el modelo relacional solo se ace ptarán los valores de texto 'SI' o 'NO', y 
+en el modelo NoSQL se mapeará estrictamente como un valor booleano (true o false). 
+ 
+• Clasificación de Deuda Activa: Un vehículo será catalogado como "moroso" en el 
+sistema en la nube si y solo si posee al menos una multa en su historial cuyo estado 
+de pago sea falso. Si el ciudadano realiza el pago, este estado general debe 
+recalcularse automáticamente a nivel nacional. 
+ 
+
+
+==================================================
+FILE: DIALOGO BASES DE DATOS PROYECTO FINAL.pdf
+==================================================
+
+Total Pages: 4
+
+--- Page 1 ---
+DIAPOSITIVA  1:  PORTADA  Y  TÍTULO  
+1.  CONTEXTO  Y  FRASE  GANCHO  (0:00  –  0:45)   
+"Buenos  días.  Imaginen  esto:  un  ciudadano  ingresa  al  portal  del  SIMIT  el  último  día  del  mes  
+para
+ 
+pagar
+ 
+su
+ 
+multa
+ 
+de
+ 
+tránsito,
+ 
+con
+ 
+la
+ 
+urgencia
+ 
+de
+ 
+renovar
+ 
+su
+ 
+licencia.
+ 
+En
+ 
+el
+ 
+momento
+ 
+en
+ 
+que
+ 
+va
+ 
+a
+ 
+dar
+ 
+clic
+ 
+en
+ 
+el
+ 
+botón
+ 
+de
+ 
+pago,
+ 
+la
+ 
+página
+ 
+se
+ 
+congela
+ 
+y
+ 
+colapsa.
+ 
+El
+ 
+ciudadano
+ 
+desiste
+ 
+y
+ 
+el
+ 
+Estado
+ 
+pierde
+ 
+liquidez
+ 
+inmediata.
+ 
+En  Colombia,  el  parque  automotor  supera  los  21.3  millones  de  vehículos  en  el  RUNT,  y  el  
+SIMIT
+ 
+centraliza
+ 
+un
+ 
+histórico
+ 
+de
+ 
+más
+ 
+de
+ 
+25.2
+ 
+millones
+ 
+de
+ 
+multas,
+ 
+moviendo
+ 
+unos
+ 
+$3.000
+ 
+millones
+ 
+de
+ 
+pesos
+ 
+al
+ 
+mes
+ 
+en
+ 
+recaudo.
+ 
+A
+ 
+pesar
+ 
+de
+ 
+su
+ 
+importancia
+ 
+crítica,
+ 
+el
+ 
+sistema
+ 
+colapsaba
+ 
+constantemente.
+ 
+Hoy
+ 
+venimos
+ 
+a
+ 
+presentar
+ 
+cómo
+ 
+rediseñamos
+ 
+y
+ 
+migramos
+ 
+el
+ 
+SIMIT
+ 
+a
+ 
+una
+ 
+arquitectura
+ 
+híbrida
+ 
+serverless
+ 
+en
+ 
+la
+ 
+nube,
+ 
+erradicando
+ 
+este
+ 
+cuello
+ 
+de
+ 
+botella
+ 
+técnico
+ 
+y
+ 
+convirtiéndolo
+ 
+en
+ 
+un
+ 
+motor
+ 
+de
+ 
+rentabilidad
+ 
+pública."
+ 
+DIAPOSITIVA  2:  EL  PROBLEMA  EN  CIFRAS  
+2.  EL  PROBLEMA  (0:45  –  1:45)   
+"El  problema  radica  en  que  el  SIMIT  tradicional  operaba  sobre  un  único  motor  relacional  
+expuesto
+ 
+tanto
+ 
+a
+ 
+la
+ 
+carga
+ 
+transaccional
+ 
+de
+ 
+los
+ 
+agentes
+ 
+de
+ 
+tránsito
+ 
+como
+ 
+a
+ 
+las
+ 
+1.5
+ 
+millones
+ 
+de
+ 
+consultas
+ 
+ciudadanas
+ 
+mensuales.
+ 
+Esto
+ 
+generaba
+ 
+tres
+ 
+fallas
+ 
+críticas
+ 
+de
+ 
+negocio:
+ 
+Primero,  JOINs  lentos  ya  que  Consultar  una  placa  implicaba  cruzar  pesadas  tablas  de  
+vehículos,
+ 
+multas
+ 
+y
+ 
+geografía.
+ 
+En
+ 
+fechas
+ 
+límite,
+ 
+la
+ 
+concurrencia
+ 
+saturaba
+ 
+las
+ 
+conexiones
+ 
+de
+ 
+la
+ 
+base
+ 
+de
+ 
+datos
+ 
+central.
+ 
+Segundo:  Las  consultas  masivas  bloqueaban  el  sistema  de  pagos  y  se  caía,  traduciéndose  en  
+una
+ 
+fuga
+ 
+directa
+ 
+de
+ 
+recaudo
+ 
+para
+ 
+el
+ 
+Estado.
+ 
+Y  tercero,  Al  consolidar  información  de  cientos  de  municipios  sin  estándares  estrictos,  
+aparecían
+ 
+duplicados
+ 
+del
+ 
+tipo
+ 
+'Bogota',
+ 
+'BOGOTA'
+ 
+o
+ 
+'Bogota
+ 
+D.C.'.
+ 
+Esto
+ 
+arruinaba
+ 
+la
+ 
+analítica
+ 
+y
+ 
+cobraba
+ 
+multas
+ 
+de
+ 
+forma
+ 
+errónea,
+ 
+violando
+ 
+la
+ 
+confianza
+ 
+ciudadana."
+ 
+DIAPOSITIVA  3:  NUESTRA  PROPUESTA  TÉCNICA   
+3.  LA  SOLUCIÓN  (1:45  –  2:30)   
+"Nuestra  solución  rompe  este  paradigma  a  través  de  una  base  de  datos  híbrida  con  separación  
+de
+ 
+responsabilidades:
+ 
+El  Core  Transaccional  (SQL):  Donde  Las  operaciones  de  pago  y  registros  de  infracciones  
+permanecen
+ 
+en
+ 
+PostgreSQL,
+ 
+garantizando
+ 
+la
+ 
+robustez
+ 
+y
+ 
+consistencia
+ 
+de
+ 
+las
+ 
+propiedades
+ 
+ACID.
+ 
+--- Page 2 ---
+La  Caché  de  Lectura  Rápida  (NoSQL):  donde  Migramos  los  históricos  de  infracciones  a  un  
+modelo
+ 
+documental
+ 
+en
+ 
+MongoDB
+ 
+/
+ 
+DynamoDB
+ 
+usando
+ 
+el
+ 
+patrón
+ 
+de
+ 
+Documento
+ 
+Anidado.
+ 
+Al  consultar  una  placa,  el  portal  web  ya  no  cruza  tablas  en  el  motor  SQL.  Accede  de  forma  
+directa
+ 
+a
+ 
+la
+ 
+caché
+ 
+NoSQL.
+ 
+Si
+ 
+hay
+ 
+un
+ 
+registro
+ 
+nuevo
+ 
+o
+ 
+un
+ 
+pago
+ 
+en
+ 
+PostgreSQL,
+ 
+este
+ 
+actualiza
+ 
+la
+ 
+caché
+ 
+de
+ 
+manera
+ 
+asíncrona.
+ 
+Así,
+ 
+la
+ 
+ciudadanía
+ 
+consulta
+ 
+a
+ 
+velocidad
+ 
+récord
+ 
+sin
+ 
+tocar
+ 
+el
+ 
+motor
+ 
+de
+ 
+pagos."
+ 
+DIAPOSITIVA  4:  MODELADO  SQL  Y  CALIDAD  DE  DATOS  
+4.  CÓMO  EJECUTAMOS  LA  SOLUCIÓN  -  PARTE  I:  SQL  (2:30  –  3:30)   
+"Para  la  ejecución,  primero  estructuramos  el  modelo  relacional  en  PostgreSQL  bajo  Reglas  de  
+Negocio:
+ 
+Primero  Garantizamos  Calidad  de  Datos  (ISO/IEC  25012):  Implementando  scripts  DML  que  
+estandarizan
+ 
+geográficamente
+ 
+los
+ 
+municipios.
+ 
+Con
+ 
+sentencias
+ 
+UPDATE,
+ 
+convertimos
+ 
+los
+ 
+nombres
+ 
+a
+ 
+mayúsculas
+ 
+y
+ 
+unificamos
+ 
+cualquier
+ 
+variación,
+ 
+eliminando
+ 
+duplicados.
+ 
+Tambien  Protegemos  la  Privacidad  (Ley  1581):  Enmascaramos  la  información  sensible  
+mediante
+ 
+la
+ 
+Vista_Privacidad_SIMIT,
+ 
+aplicando
+ 
+un
+ 
+operador
+ 
+para
+ 
+ocultar
+ 
+los
+ 
+últimos
+ 
+tres
+ 
+caracteres
+ 
+de
+ 
+la
+ 
+placa
+ 
+de
+ 
+los
+ 
+infractores
+ 
+(ej.
+ 
+'ABC***').
+ 
+Esto
+ 
+permite
+ 
+procesar
+ 
+estadísticas
+ 
+geográficas
+ 
+sin
+ 
+revelar
+ 
+la
+ 
+identidad
+ 
+de
+ 
+los
+ 
+ciudadanos.
+ 
+Y  Para  la  toma  de  decisiones:  Diseñamos  una  consulta  analítica  avanzada  usando  la  función  
+de
+ 
+ventana
+ 
+RANK()
+ 
+OVER.
+ 
+Esto
+ 
+nos
+ 
+permitió
+ 
+rankear
+ 
+las
+ 
+ciudades
+ 
+con
+ 
+mayor
+ 
+cartera
+ 
+morosa,
+ 
+descubriendo
+ 
+que
+ 
+Bogotá
+ 
+lidera
+ 
+el
+ 
+ranking
+ 
+con
+ 
+$3.47
+ 
+millones
+ 
+en
+ 
+la
+ 
+muestra,
+ 
+identificando
+ 
+exactamente
+ 
+dónde
+ 
+priorizar
+ 
+las
+ 
+amnistías
+ 
+de
+ 
+cobro."
+ 
+DIAPOSITIVA  5:  MODELADO  NON-RELATIONAL  (NOSQL)  Y  PIPELINES  
+5.  CÓMO  EJECUTAMOS  LA  SOLUCIÓN  -  PARTE  II:  NOSQL  (3:30  –  4:15)   
+"En  el  módulo  NoSQL,  transformamos  la  estructura  plana  relacional  en  un  diseño  de  
+Documentos
+ 
+Aninados
+ 
+en
+ 
+MongoDB,
+ 
+donde
+ 
+la
+ 
+placa
+ 
+es
+ 
+el
+ 
+identificador
+ 
+único
+ 
+(_id).
+ 
+Cada
+ 
+documento
+ 
+almacena
+ 
+los
+ 
+datos
+ 
+globales
+ 
+del
+ 
+vehículo,
+ 
+un
+ 
+booleano
+ 
+de
+ 
+deuda
+ 
+activa
+ 
+y
+ 
+un
+ 
+array
+ 
+con
+ 
+el
+ 
+historial
+ 
+de
+ 
+sus
+ 
+multas.
+ 
+Para  la  analítica  financiera  del  negocio  ya  no  necesitamos  hacer  cruces  de  tablas.sino  q   
+Ejecutamos
+ 
+un
+ 
+pipeline
+ 
+de
+ 
+agregación
+ 
+aplicando
+ 
+$unwind
+ 
+para
+ 
+descomponer
+ 
+el
+ 
+array
+ 
+de
+ 
+multas,
+ 
+filtramos
+ 
+las
+ 
+no
+ 
+pagadas
+ 
+con
+ 
+$match,
+ 
+y
+ 
+agrupamos
+ 
+con
+ 
+$group
+ 
+para
+ 
+sumar
+ 
+el
+ 
+valor
+ 
+adeudado
+ 
+por
+ 
+cada
+ 
+departamento.
+ 
+El
+ 
+resultado
+ 
+es
+ 
+un
+ 
+cálculo
+ 
+inmediato
+ 
+de
+ 
+la
+ 
+cartera
+ 
+por
+ 
+cobrar
+ 
+nacional
+ 
+con
+ 
+un
+ 
+impacto
+ 
+mínimo
+ 
+en
+ 
+infraestructura."
+ 
+DIAPOSITIVA  6:  ARQUITECTURA  DE  NUBE  EN  AWS  
+--- Page 3 ---
+6.  CÓMO  EJECUTAMOS  LA  SOLUCIÓN  -  PARTE  III:  NUBE  (4:15  –  5:00)   
+"Desplegamos  esta  solución  en  una  arquitectura  100%  Serverless  sobre  AWS.  donde  
+El  administrador  de  la  FCM  carga  los  reportes  CSV  de  las  secretarías  de  tránsito  en  Amazon  
+S3.
+ 
+Esto
+ 
+activa
+ 
+de
+ 
+forma
+ 
+automática
+ 
+una
+ 
+función
+ 
+AWS
+ 
+Lambda
+ 
+que
+ 
+limpia
+ 
+los
+ 
+datos,
+ 
+registrando
+ 
+las
+ 
+transacciones
+ 
+en
+ 
+RDS
+ 
+PostgreSQL
+ 
+Multi-AZ
+  
+y
+ 
+poblando
+ 
+la
+ 
+caché
+ 
+analítica
+ 
+en
+ 
+Amazon
+ 
+DynamoDB.
+ 
+Cuando  el  ciudadano  consulta  su  placa,  la  petición  pasa  por  Amazon  API  Gateway  hacia  una  
+Lambda
+ 
+de
+ 
+consulta
+ 
+que
+ 
+extrae
+ 
+el
+ 
+registro
+ 
+de
+ 
+DynamoDB.
+ 
+Toda
+ 
+la
+ 
+seguridad
+ 
+se
+ 
+administra
+ 
+mediante
+ 
+roles
+ 
+estrictos
+ 
+de
+ 
+AWS
+ 
+IAM
+ 
+con
+ 
+privilegios
+ 
+mínimos,
+ 
+y
+ 
+las
+ 
+contraseñas
+ 
+críticas
+ 
+se
+ 
+encriptan
+ 
+con
+ 
+AWS
+ 
+Secrets
+ 
+Manager,
+ 
+monitoreando
+ 
+todo
+ 
+en
+ 
+tiempo
+ 
+real
+ 
+con
+ 
+Amazon
+ 
+CloudWatch."
+ 
+DIAPOSITIVA  7:  MARCO  LEGAL,  ÉTICA  Y  CALIDAD  
+7.  MARCO  LEGAL,  CALIDAD  Y  RETO  ÉTICO  (5:00  –  6:00)   
+A  nivel  Legal:  Damos  estricto  cumplimiento  a  la  Ley  1581  de  2012  de  Protección  de  Datos  
+Personales,
+ 
+minimizando
+ 
+el
+ 
+riesgo
+ 
+de
+ 
+reidentificación
+ 
+indirecta
+ 
+con
+ 
+el
+ 
+enmascaramiento
+ 
+de
+ 
+placas.
+ 
+Asimismo,
+ 
+cumplimos
+ 
+con
+ 
+la
+ 
+Ley
+ 
+1266
+ 
+de
+ 
+Habeas
+ 
+Data,
+ 
+garantizando
+ 
+que
+ 
+la
+ 
+información
+ 
+financiera
+ 
+y
+ 
+de
+ 
+deudas
+ 
+sea
+ 
+veraz,
+ 
+exacta
+ 
+y
+ 
+actualizada
+ 
+inmediatamente
+ 
+tras
+ 
+un
+ 
+pago.
+ 
+Nos  basamos  en  ISO/IEC  27001  para  seguridad  de  la  información  y  en  ISO/IEC  25012  para  
+calidad
+ 
+de
+ 
+datos.
+ 
+El  Reto  Ético:  Mitigamos  el  sesgo  geográfico.  La  analítica  cruda  puede  estigmatizar  a  ciertos  
+municipios
+ 
+como
+ 
+'altamente
+ 
+morosos'.
+ 
+Nuestro
+ 
+modelo
+ 
+exige
+ 
+cruzar
+ 
+estas
+ 
+cifras
+ 
+con
+ 
+la
+ 
+densidad
+ 
+poblacional
+ 
+y
+ 
+la
+ 
+infraestructura
+ 
+de
+ 
+control
+ 
+vial
+ 
+para
+ 
+evitar
+ 
+sesgos
+ 
+discriminatorios.
+ 
+Además,
+ 
+garantizamos
+ 
+la
+ 
+Explicabilidad
+ 
+Algorítmica:
+ 
+todo
+ 
+ciudadano
+ 
+tiene
+ 
+derecho
+ 
+a
+ 
+conocer
+ 
+exactamente
+ 
+qué
+ 
+multas
+ 
+componen
+ 
+su
+ 
+deuda
+ 
+consolidada.
+ 
+DIAPOSITIVA  8:  COSTEO  CLOUD  Y  ANÁLISIS  DE  ROI  
+8.  VIABILIDAD  FINANCIERA  Y  ROI  (6:00  –  6:40)  |  
+"Pero,  ¿es  esto  viable  financieramente?  La  respuesta  es  un  rotundo  sí.  
+El  OPEX  Anual  es  de  $56.4  millones  de  pesos  COP.  Esto  incluye  la  infraestructura  de  AWS  
+(con
+ 
+el
+ 
+19%
+ 
+de
+ 
+IVA
+ 
+de
+ 
+servicios
+ 
+digitales
+ 
+en
+ 
+Colombia)
+ 
+y
+ 
+el
+ 
+talento
+ 
+humano
+ 
+de
+ 
+un
+ 
+Ingeniero
+ 
+Cloud
+ 
+de
+ 
+medio
+ 
+tiempo
+ 
+(con
+ 
+toda
+ 
+su
+ 
+carga
+ 
+prestacional
+ 
+y
+ 
+seguridad
+ 
+social
+ 
+obligatoria
+ 
+del
+ 
+52%).
+ 
+El  Retorno  de  Inversión  es  excepcional:  Con  un  recaudo  nacional  de  $3.000  millones  de  pesos  
+al
+ 
+mes,
+ 
+si
+ 
+nuestro
+ 
+portal
+ 
+de
+ 
+alta
+ 
+disponibilidad
+ 
+evita
+ 
+caídas
+ 
+y
+ 
+rescata
+ 
+apenas
+ 
+el
+ 
+1%
+ 
+de
+ 
+los
+ 
+pagos
+ 
+--- Page 4 ---
+que  antes  se  frustraban  por  downtime,  ingresaremos  $360  millones  al  año  adicionales,  lo  que  
+representa
+ 
+un
+ 
+ROI
+ 
+del
+ 
+537%
+ 
+en
+ 
+el
+ 
+escenario
+ 
+más
+ 
+conservador.
+ 
+ 
+DIAPOSITIVA  9:  ROADMAP  Y  CONCLUSIÓN  (CIERRE)  
+9.  CIERRE  Y  LLAMADO  A  LA  ACCIÓN  (6:40  –  7:00)   
+"En  conclusión,  logramos  integrar  todos  los  conocimientos  de  bases  de  datos  del  semestre  en  
+una
+ 
+solución
+ 
+real
+ 
+de
+ 
+impacto
+ 
+nacional:
+ 
+desde
+ 
+el
+ 
+modelado
+ 
+conceptual
+ 
+y
+ 
+la
+ 
+normalización
+ 
+SQL
+ 
+de
+ 
+calidad,
+ 
+pasando
+ 
+por
+ 
+la
+ 
+escalabilidad
+ 
+NoSQL,
+ 
+hasta
+ 
+una
+ 
+nube
+ 
+serverless,
+ 
+legalmente
+ 
+impecable
+ 
+y
+ 
+financieramente
+ 
+ganadora.
+ 
+La  tecnología  no  solo  debe  almacenar  datos;  debe  generar  valor  social  y  eficiencia  pública.  
+Nuestra
+ 
+arquitectura
+ 
+está
+ 
+lista
+ 
+para
+ 
+transformar
+ 
+el
+ 
+SIMIT.
+ 
+Muchísimas  gracias.  Quedamos  abiertos  a  sus  preguntas  de  negocio  y  técnicas."  
+ 
+
+
+==================================================
+FILE: ER.pdf
+==================================================
+
+Total Pages: 1
+
+--- Page 1 ---
+recibe ocurre en
+VEHICULO
+string placa PK
+UBICACION
+int id_ubicacion PK
+string departamento
+string ciudad
+COMPARENDO
+int id_comparendoPK
+string vigencia
+date fecha_multa
+number valor_multa
+string pagado_si_no
+string placa FK
+int id_ubicacion FK
+
+
+==================================================
+FILE: Impacto esperado con cifras, métricas y referencias generales .pdf
+==================================================
+
+Total Pages: 4
+
+--- Page 1 ---
+1. Supuestos del Modelo y Parámetros de Operación 
+Para la estimación financiera de la nueva arquitectura (orientada a Serverless y NoSQL como 
+caché), se asumen los siguientes supuestos oper ativos mensuales basados en un escenario 
+realista a nivel nacional para el portal ciudadano SIMIT: 
+• Tráfico y Volumen de Consultas: 1.5 millones de consultas ciudadanas al mes al 
+portal web (búsquedas por placa, se consultan multas o pagos), esto teniendo e n 
+cuenta la cantidad de gente que tiene carros y que el SIMIT es nacional.  
+• AWS Lambda (Compute): 1.5 millones de invocaciones/mes pues cada vez que 
+alguien hace una consulta, lambda se ejecuta, entonces si esperamos 1.5 millones de 
+consultas, implícitamente también habrá 1.5 millones de ejecuciones lambda. Al ser 
+Serverless, solo se cobra el tiempo de ejecución (asumimos un promedio muy rápido 
+de 200 milisegundos por consulta gracias a NoSQL), es decir, esperamos que cada 
+búsqueda tarde alrededor de 0.2 se gundos, con NoSQL esperamos que las consultas 
+sean rápidas, es decir, pagar menos por menos tiempo de ejecución.  
+• Amazon DynamoDB (BD NoSQL): Se esperan aproximadamente 5 millones de 
+registros de vehículos. Lecturas intensivas (1.5 millones), pero con un m odelo de 
+facturación "Pay-per-request" bajo demanda, o sea, esperamos mucha gente leyendo 
+datos y haciendo consultas pero teniendo en cuenta que AWS solo cobra si alguien 
+hace la consulta, no se paga fijo.  
+• Amazon S3 (Data Lake): Amazon S3 funcionaría como  un repositorio de 
+almacenamiento en la nube para guardar los archivos históricos del sistema SIMIT, 
+especialmente los archivos CSV que contienen los registros masivos de comparendos 
+enviados y administrados por la FCM (Federación Colombiana de Municipios) , 
+entidad encargada de operar el SIMIT en Colombia. En este caso, se asume un 
+almacenamiento inicial de 500 GB para conservar la información histórica de multas 
+y sanciones de tránsito, así como un crecimiento aproximado de 10 GB mensuales 
+debido a la generación constante de nuevos registros. Esta solución permite mantener 
+respaldos históricos centralizados, seguros y escalables para futuros procesos de 
+análisis y consulta.  
+• Amazon RDS (base de datos SQL principal): Se encargada de almacenar y gestionar 
+la información transaccional más importante, como registros de pagos, consultas 
+oficiales y operaciones realizadas por entidades de tránsito y personal autorizado. 
+Para el proyecto se asumió el uso de una instancia tipo db.t3.medium en AWS, la cual 
+representa un servidor de capacidad media adecuado para soportar un sistema 
+nacional con múltiples consultas simultáneas. Además, se plantea una configuración 
+Multi-AZ (Multi Availability Zone), que permite mantener copias de respaldo en 
+diferentes zonas de disponibilidad para garantizar alta disponibilidad y garantizar que 
+si algo se daña el sistema sigue funcionando. Debido a que el sistema debe 
+permanecer activo siempre, se espera un funcionamiento continuo de 24 horas al día 
+durante todo el mes, equivalente aproximadamente a 730 horas mensuales (24 horas 
+* 30 dias= 730). 
+• Impuestos: 19% correspondientes al IVA de servicios digitales en Colombia. 
+2. Estimación de Costos (Cloud=servicios AWS y Talento Humano) 
+--- Page 2 ---
+2.1 Costos de Infraestructura Cloud (AWS) Mensual: ¿Cuánto  costaría operar este sistema 
+en la nube cada mes?  
+AWS cobra en dólares (USD) pero se usará una tasa de cambio simulada a 4,200 COP, es 
+decir, 1 dólar= 4200 COP 
+• Amazon API Gateway + AWS Lambda: Sirven para recibir consultas y ejecutar 
+búsquedas, estimamos que con 1.5M de consultas y 200 milisegundos por ejecución 
+se obtendría un costo de $5.00 USD 
+• Amazon DynamoDB (Almacenamiento + Lecturas=Ciudadanos que consulten 
+multas, placas o pagos): Recordando que AWS cobra por lecturas y GB almacenados 
+y nosotros asumimos que se harán muchas consultas, se espera $15.00 USD por mes.  
+• Amazon S3 (Standard Storage 500GB): AWS S3 Standard cuesta aprox: 
+0.023USD×GB entonces 500GB*0.023=11.5, aproximando $12.00 USD 
+• Amazon RDS (PostgreSQL db.t3.medium Multi -AZ): Aws cobra por horas y arriba 
+explicamos que estimamos 730h/mes y suponiend o que db.t3.medium Multi -AZ 
+cobra 0.19USD/H  entonces 0.19*730 =138 pero para dejarlo en cifra cerrada serían 
+$140.00 USD 
+• Transferencia de Datos (Egress 100GB/mes): Esto significa datos que salen de AWS 
+hacia internet o sea cuando los usuarios reciben resu ltados o cosas así y suponiendo 
+que el sistema podría transferir aproximadamente 100 GB de datos al mes hacia los 
+usuarios, entonces 100GB*0.09 que AWS cobra por GB enviados da $9.00 USD. 
+• Subtotal Infraestructura (Sin impuestos): $181.00 USD (5+15+12+140+9=181) 
+• Impuestos (IVA 19% Colombia): $34.39 USD (181×0.19=34.39) 
+• Total Cloud Mensual: $215.39 USD sale de infraestructura 181+ IVA 34.39=215.39 
+(Aprox. $904,638 COP que sale de 215.39×4200≈904638) 
+2.2 Costos de Talento Humano Mensual 
+Para garantizar la cont inuidad operativa, el soporte y la analítica, se asume la contratación 
+parcial de un rol técnico: 
+1x Cloud / Data Engineer (Medio tiempo): $2,500,000 COP (Salario Base) sería el encargado 
+de administrar AWS, monitorear las bases de datos, manejar pipelines y soporte técnico, sería 
+medio tiempo porque el sistema es automatizado. 
+Carga Prestacional y Seguridad Social (Aprox. 52%): $1,300,000 COP (Incluye salud, 
+pensión, ARL, prima, cesantías). El millón trescientos sale de 2,500,000×0.52 que es la 
+estimación estándar de carga prestacional en Colombia incluyendo seguridad social y 
+prestaciones legales=1,300,000 extra se gastan además del salario.  
+Se utilizó una Total Talento Mensual: $3,800,000 COP sumando salario y prestaciones.  
+2.3 Costo Total de Operación (OPEX) 
+Costo Total Operativo Mensual: $4,704,638 COP sumando el cloud mensual más el talento 
+humano 904,638+3,800,000=4,704,638, lo que quiere decir es que mantener funcionando el 
+sistema durante un mes cuesta cuatro millones setecientos.  
+--- Page 3 ---
+Costo Total Oper ativo Anual (Inversión Anual): $56,455,656 COP salen de 
+4,704,638×12=56,455,656 que es el costo operativo mensual por el año que son los 12 meses, 
+es decir que operar el sistema durante todo un año cuesta 56 millones.  
+3. Análisis de Retorno de Inversión (ROI) y Escenarios 
+El principal problema del modelo de negocio anterior eran los "JOINs pesados" que saturaban 
+el sistema en días de pago o campañas de recaudo, provocando caídas de la página. Esto 
+generaba la pérdida de dinero de ciudadanos que intentaban pagar su multa pero desertaban 
+por fallas de la plataforma, con todo el trabajo que hicimos nosotros de NoSQL la idea es 
+mejorar y responder más rápido consultas, evitando saturación.  
+Fórmula de ROI para saber si vale la pena económicamente: ROI = [(Beneficio Neto - Costo 
+Inversión Anual) / Costo Inversión Anual] x 100 
+Se estiman los siguientes escenarios basados en la mejora del "Uptime" (Disponibilidad del 
+99.99%, es decir que casi nunca se cae el sistema) y velocidad  gracias a la caché en 
+MongoDB: 
+❖ Escenario Conservador: El nuevo sistema ultra -rápido evita las caídas de página y 
+rescata apenas un 1% de los pagos fallidos a nivel nacional. Si asumimos un flujo de 
+recaudo potencial de 3,000 millones COP/mes a nivel nacio nal, rescatar el 1% 
+equivale a recuperar $30,000,000 COP mensuales porque 
+3,000,000,000×0.01=30,000,000, es decir, $360,000,000 COP anuales extra.  
+ROI = [($360,000,000 - $56,455,656) / $56,455,656] * 100 = 537% Es decir, el beneficio 
+sería mucho mayor que  el costo, por cada peso invertido se recupera aproximadamente 5 
+veces más. 
+❖ Escenario Optimista: La alta disponibilidad de la nube permite al SIMIT lanzar 
+campañas masivas de cobro vía SMS/Email los fines de mes (campañas masivas). El 
+sistema soporta los picos de usuarios sin caerse, aumentando el recaudo general anual 
+en un 3% el  beneficio anual estimado de $1,080 millones COP extra porque 
+3,000,000,000×0.03=90,000,000 y al año serían 1,080,000,000. 
+ROI = [($1,080,000,000 - $56,455,656) / $56,455,656] * 100 = 1813% por lo que el beneficio 
+sería igualmente muchísimo.  
+4. Conclusión Ejecutiva 
+La propuesta técnica de separar el core transaccional (SQL) de las lecturas masivas 
+ciudadanas utilizando una arquitectura Serverless NoSQL (Lambda + MongoDB) es 
+altamente rentable y financieramente viable. 
+Con un OPEX (costo operativo) anual de aproximadamente 56 millones de pesos (incluyendo 
+infraestructura cloud, cargas tributarias colombianas y seguridad social del talento humano 
+responsable), el proyecto se autofinancia. Incluso en un escenario conservador, la sola 
+mitigación de las caídas d e la plataforma arroja un ROI del 537%. Esto confirma que la 
+--- Page 4 ---
+optimización de bases de datos propuesta deja de ser un "gasto técnico" para convertirse en 
+una ventaja estratégica directa para el recaudo público. 
+ 
+REFERENCIAS ANÁLISIS FINANCIERO Y GENERALES  
+ 
+➢ Amazon Web Services. (2025). AWS Pricing Calculator: Herramienta de 
+estimación y costeo de recursos en la nube. https://calculator.aws/ 
+ 
+➢ Congreso de la República de Colombia. (1950). Código Sustantivo d el Trabajo: 
+Normativa de prestaciones sociales y cargas prestacionales obligatorias en 
+Colombia. Diario Oficial No. 27.622. 
+ 
+➢ Congreso de la República de Colombia. (2019). Ley 2010 de 2019 (Ley de 
+Crecimiento Económico): Disposiciones sobre el IVA aplicab le a servicios 
+digitales importados y computación en la nube. Diario Oficial No. 51.179. 
+ 
+➢ Federación Colombiana de Municipios - SIMIT. (2025). Informe anual de gestión 
+y recaudo nacional de multas por infracciones de tránsito . 
+https://www.simit.org.co/ 
+ 
+➢ Google Web Dev. (2023). Why Speed Matters: How page speed and site 
+reliability directly impact mobile and web transaction conversions . Think with 
+Google. https://www.thinkwithgoogle.com/ 
+ 
+➢ Michael Page Colombia. (2025). Estudio de remuneración y tendencias de talento: 
+Análisis salarial de perfiles TI, Cloud y Data en el mercado colombiano . 
+PageGroup. 
+ 
+➢ Portent Inc. (2022). Site speed and conversion rates: Quantitative analysis of user 
+abandonment and transaction dropout due to latency . Portent Analytic s. 
+https://www.portent.com/ 
+ 
+ 
+
+
+==================================================
+FILE: Impacto_Proyecto.pdf
+==================================================
+
+Total Pages: 1
+
+--- Page 1 ---
+La implementación de una solución basada en tecnologías SQL y NoSQL para la 
+gestión de comparendos de tránsito permitirá fort alecer la capacidad de análisis y 
+procesamiento de información relacionada con infracciones registradas a nivel 
+nacional. A través de una arquitectura orientada al manejo eficiente de grandes 
+volúmenes de datos, se espera mejorar el acceso a la información , optimizar las 
+consultas sobre recaudo y facilitar el análisis de diferencias entre ciudades y 
+departamentos, se podrán ver algunos de los siguientes impactos:  
+▪ Impacto Operativo y Tecnológico (Performance):  Al separar la base de datos que 
+maneja las tran sacciones (PostgreSQL) de la que responde las consultas de los 
+ciudadanos (MongoDB), se elimina el problema de lentitud que tenía el SIMIT. Usar 
+bases de datos orientadas a documentos permite guardar todas las infracciones de un 
+vehículo en un solo lugar, usando la placa como llave de búsqueda. Esto reduce la 
+complejidad de lectura a $O(1)$ , lo que se traduce en tiempos de respuesta de 
+milisegundos y una disponibilidad del 99.99% incluso cuando hay mucho tráfico en 
+la plataforma, evitando que la página se caiga durante campañas masivas de cobro. 
+ 
+▪ Impacto Analítico y Estratégico:  A nivel de análisis de datos, la integración 
+tecnológica permite hacer consultas y obtener resultados en tiempo real. Usando SQL 
+con funciones de ventana (Window Functions) y pipelines de agregación en NoSQL, 
+las autoridades pueden generar rankings automáticos de morosidad por ciudad (por 
+ejemplo, identificando a Bogotá y Cali como los principales focos) y revisar la cartera 
+por cobrar de forma centralizada. Esto permite dejar de apli car políticas genéricas y 
+empezar a diseñar estrategias de cobro dirigidas a zonas geográficas específicas. 
+ 
+▪ Impacto Financiero y Retorno de Inversión (ROI):  El resultado más importante de 
+esta modernización es que tiene sentido financiero. Mantener la infraestructura en la 
+nube (AWS Lambda, S3, bases de datos gestionadas) junto con el equipo de 
+trabajadores necesario tiene un costo operativo anual aproximado d e $56.4 millones 
+de COP. Sin embargo, al evitar que el portal colapse por sobrecarga, el sistema 
+permite recuperar pagos de ciudadanos que antes abandonaban el proceso por errores 
+de la plataforma. En un escenario conservador, recuperar apenas el 1% de esos pagos 
+perdidos a nivel nacional genera un beneficio superior a los $360 millones COP 
+anuales. Esto representa un Retorno de Inversión (ROI) del 537%, lo que muestra que 
+optimizar las bases de datos no es un gasto, sino una forma de aumentar el recaudo 
+para el Estado. 
+
+
+==================================================
+FILE: Mejora propuesta.pdf
+==================================================
+
+Total Pages: 1
+
+--- Page 1 ---
+Con el objetivo de resolver de fondo los problemas de caídas y saturación del SIMIT, 
+proponemos una arquitectura de bases de datos basada en separar las responsabilidades del 
+sistema, desplegada de forma Serverless en Amazon Web Services (AWS). La mejora se 
+apoya en tres pilares técnicos y de negocio principales: 
+• Core Transaccional Robusto (SQL): Se implementa un motor relacional 
+PostgreSQL (administrado en Amazon RDS Multi-AZ) como la fuente principal de 
+información. Este motor se encarga únicamente de las operaciones críticas de 
+escritura que necesitan consistencia ACID, como el registro de nuevos comparendos 
+por parte de agentes de tránsito, el procesamiento de pagos de ciudadanos y el 
+control de accesos de usuarios autorizados. 
+ 
+• Caché de Consulta Rápida (NoSQL): El historial de multas por placa se cambia a 
+una base de datos documental (MongoDB). Usando el patrón de documento anidado 
+(Embedded Document), todas las infracciones de un vehículo se agrupan bajo su 
+placa en un solo registro. Esto permite responder los 1.5 millones de consultas 
+ciudadanas mensuales con búsquedas directas en menos de 10 milisegundos, 
+eliminando por completo los `JOINs` pesados que antes bloqueaban el sistema. 
+ 
+• Pipeline Serverless Escalable (AWS Cloud): Se integra un flujo automático de carga 
+de datos. Los reportes masivos en formato CSV se suben de forma segura a Amazon 
+S3, lo que activa automáticamente funciones AWS Lambda que procesan, limpian y 
+distribuyen los datos hacia la base relacional y la caché documental de forma 
+independiente, pagando solo por los milisegundos de procesamiento que se usan. 
+Además, esta arquitectura incluye dos elementos importantes: por un lado, la calidad de 
+datos bajo el estándar ISO/IEC 25012, que automatiza la limpieza y unificación de los 
+nombres de municipios para que todos queden registrados bajo el formato oficial 'BOGOTA 
+D.C.'; y el otro elemento, la privacidad desde el diseño en cumplimiento de la Ley 1581 de 
+2012 (Habeas Data), a través de una vista de base de datos (Vista_Privacidad_SIMIT) que 
+aplica “enmascaramiento dinámico” sobre las placas vehiculares. 
+Con esta modernización, el SIMIT no solo garantiza una disponibilidad del 99.99% para 
+evitar que los ciudadanos abandonen sus pagos por caídas del sistema, sino que también le 
+da a la Federación Colombiana de Municipios (FCM) una herramienta analítica de alto 
+rendimiento para identificar en tiempo real las zonas con más deuda y los puntos donde se 
+están perdiendo ingresos, todo esto con un Retorno de Inversión (ROI) proyectado de hasta 
+el 537% en el escenario más conservador. 
+ 
+
+
+==================================================
+FILE: Problema.pdf
+==================================================
+
+Total Pages: 1
+
+--- Page 1 ---
+A pesar de contar  con una gran cantidad de información relacionada con comparendos e 
+infracciones de tránsito, las entidades encargadas de la gestión del recaudo enfrentan 
+dificultades para identificar y analizar diferencias significativas entre ciudades y 
+departamentos del país. 
+Actualmente, el alto volumen de registros y la distribución nacional de los datos dificultan la 
+generación de análisis eficientes sobre el comportamiento de pago, concentración de 
+comparendos y variaciones regionales en el recaudo. Como consecuenci a, se limita la 
+capacidad de las entidades para identificar territorios con mayores niveles de 
+incumplimiento, establecer estrategias focalizadas y tomar decisiones basadas en datos. 
+Adicionalmente, los sistemas tradicionales de gestión presentan retos rel acionados con el 
+procesamiento de información histórica, tiempos de consulta y escalabilidad, especialmente 
+cuando se trabaja con millones de registros distribuidos entre múltiples regiones del país. 
+Esta situación impacta la eficiencia operativa de las en tidades de tránsito y dificulta el 
+aprovechamiento estratégico de la información para fortalecer los procesos de control, 
+seguimiento y optimización del recaudo a nivel nacional. 
+ 
+
+
+==================================================
+FILE: Resultados_Consultas_SQL.pdf
+==================================================
+
+Total Pages: 1
+
+--- Page 1 ---
+Rankin Deudas  
+ 
+Placas Protegidas  
+ 
+Multas con Mayor Valor que el Promedio Histórico del SIMIT 
+ 
+ 
+
+
+
+==================================================
+FILE: Resumen general del trabajo.pdf
+==================================================
+
+Total Pages: 8
+
+--- Page 1 ---
+1. Contexto de la Industria  
+En Colombia, manejar y controlar las infracciones de tránsito es un reto enorme a nivel 
+nacional. El Sistema Integrado de Información sobre Multas y Sanciones por Infracciones de 
+Tránsito (SIMIT), administrado por la Federación Colombiana de Municipios (FC M), es la 
+plataforma central encargada de reunir los datos de comparendos que reportan todas las 
+secretarías y organismos de tránsito del país. Su objetivo principal es consolidar esa 
+información para garantizar el cobro de multas, facilitar los trámites d e los ciudadanos y 
+permitir que las entidades territoriales hagan seguimiento a las deudas pendientes. 
+Con más de 21.3 millones de vehículos registrados en el RUNT, el SIMIT maneja un 
+histórico de más de 25.2 millones de registros de multas. Esta informaci ón se actualiza en 
+tiempo real a través de agentes en las vías, cámaras de fotomultas y reportes departamentales, 
+y es consultada masivamente por los ciudadanos desde el portal web público. 
+Veamos algunas estadísticas: 
+Vehículos en RUNT: Más de 21.3 millones 
+Registros de multas: Más de 25.2 MM 
+Consultas mensuales: 1.5 Millones  
+Recaudo estimado por mes: : $3.000 MM 
+1.1 El Problema en Cifras  
+A pesar de su importancia, la infraestructura tradicional del SIMIT (que usaba un solo motor 
+relacional para manejar al mismo tiempo las transacciones y las consultas analíticas) tiene 
+problemas graves de rendimiento por las siguientes razones: 
+• Demasiadas consultas simultáneas: El portal del SIMIT recibe cerca de 1.5 millones 
+de consultas mensuales, la mayoría enfocadas en buscar deudas por número de placa. 
+• JOINs lentos e ineficientes: Cuando alguien busca una placa en el modelo relacional 
+tradicional, el sistema tiene que cruzar varias tablas (vehículos, multas, pagos, 
+ubicaciones). En épocas de alta demanda como fin de mes o campañas de cobro, estas 
+consultas saturan las conexiones de la base de datos central. 
+• Caídas del sistema y pérdida de dinero:  Cuando el sistema se sobrecarga, la 
+plataforma se cae. Esto hace que los ciud adanos que intentan pagar sus multas 
+abandonen el proceso, lo que se traduce en una pérdida real de ingresos para el Estado. 
+• Inconsistencias en los datos:  Al recibir información de cientos de municipios, 
+aparecen variaciones en la escritura de los nombres (ej. "Bogota", "BOGOTA", 
+"Bogota D.C.", "BOGOTA D.C."). Esto genera registros duplicados, errores en las 
+búsquedas y problemas al consolidar deudas, lo que afecta la confianza de los 
+ciudadanos en el sistema. 
+--- Page 2 ---
+2.  La Propuesta: Arquitectura en la Nube 
+Para resolver el problema de saturación desde la raíz, se propone separar las 
+responsabilidades del sistema usando una base de datos híbrida migrada a la nube: 
+• Core Tr ansaccional (SQL):  Las operaciones de pagos, registro de comparendos y 
+almacenamiento de usuarios autorizados se mantienen en un motor relacional robusto 
+(PostgreSQL en Amazon RDS). 
+• Caché de Consulta Rápida (NoSQL):  El historial de infracciones por placa s e va a 
+una base de datos documental (MongoDB ). Todas las búsquedas de los ciudadanos 
+se resuelven con un acceso directo O(1) por placa en la base NoSQL, sin tocar el 
+motor SQL transaccional. 
+2.1 Metas del Proyecto 
+• Disponibilidad: Subir el uptime al 99.99% usando balanceo de carga y replicación en 
+múltiples zonas de AWS. 
+• Velocidad de respuesta:  Reducir el tiempo de búsqueda por placa de 3.2 segundos 
+(con JOINs saturados en SQL) a menos de 10 milisegundos en DynamoDB. 
+• Calidad de datos: Lograr el 100% de normalización de nombres de municipios bajo 
+el estándar ISO/IEC 25012, eliminando duplicados. 
+• Protección de datos (Ley 1581):  Anonimizar completamente los identificadores 
+vehiculares en consultas analíticas públicas usando enmascaramie nto dinámico de 
+placas. 
+3.  Modelo Relacional (SQL) y Reglas de Negocio 
+El núcleo estructurado de datos aplica las siguientes reglas de negocio: 
+• RN_001 (Estandarización geográfica):  Se limpian y unifican las variaciones de 
+escritura en el nombre de la ciudad, guardando todo bajo el formato 'BOGOTA D.C.' 
+según el estándar ISO/IEC 25012. 
+• RN_002 (Integridad del valor): Se restringe que el VALOR_MULTA sea siempre un 
+número positivo mayor o igual a cero. 
+• RN_003 (Privacidad de placas): Se crea la vista Vista_Privacidad_SIMIT que oculta 
+los últimos tres caracteres de la placa (ej. ABC***) para análisis agregados, 
+cumpliendo con la Ley 1581 de 2012. 
+• RN_004 (Consolidación documental): En NoSQL, todas las multas de un vehículo se 
+agrupan bajo su placa como clave principal. 
+• RN_005 (Estado de pago):  En SQL se guarda como 'SI'/'NO' y en NoSQL se 
+transforma a booleanos true/false. 
+• RN_006 (Clasificación de deuda activa): Un vehículo se marca como moroso si tiene 
+al menos una multa sin pagar. 
+SQL 
+-- Creación de la tabla optimizada 
+CREATE TABLE IF NOT EXISTS Historial_de_Multas_reportados_en_el_SIMIT ( 
+--- Page 3 ---
+    VIGENCIA INTEGER, 
+    PLACA VARCHAR(10), 
+    FECHA_MULTA DATE, 
+    VALOR_MULTA REAL CHECK(VALOR_MULTA >= 0), -- RN_002 
+    DEPARTAMENTO VARCHAR(100), 
+    CIUDAD VARCHAR(100), 
+    PAGADO_SI_NO VARCHAR(2) CHECK(PAGADO_SI_NO IN ('SI', 'NO')) -- RN_005 
+); 
+ 
+-- Normalización geográfica (RN_001) 
+UPDATE Historial_de_Multas_reportados_en_el_SIMIT SET CIUDAD = UPPER(CIUDAD); 
+UPDATE Historial_de_Multas_reportados_en_el_SIMIT SET CIUDAD = 'BOGOTA D.C.' WHERE 
+CIUDAD LIKE 'BOGOTA%'; 
+ 
+-- Vista de enmascaramiento de privacidad (RN_003) 
+CREATE VIEW Vista_Privacidad_SIMIT AS 
+SELECT  
+    SUBSTR(PLACA, 1, 3) || '***' AS PLACA_PROTEGIDA,  
+    VALOR_MULTA,  
+    DEPARTAMENTO 
+FROM Historial_de_Multas_reportados_en_el_SIMIT; 
+ 
+3.1 Modelo NoSQL: Estructura Documental y Aggregations 
+En MongoDB/DynamoDB, la información se organiza en documentos anidados (patrón 
+Embedded Document), lo que permite responder consultas rápidamente sin necesidad de 
+hacer JOINs entre tablas. 
+JSON 
+{ 
+  "_id": "MIK715", 
+  "placa": "MIK715", 
+  "tiene_deuda_activa": true, 
+  "total_deuda": 414058, 
+  "multas": [ 
+    { 
+      "vigencia": 2019, 
+      "fecha_multa": "2019-01-25T00:00:00Z", 
+      "valor_multa": 414058, 
+      "departamento": "Santander", 
+      "ciudad": "Bucaramanga", 
+      "pagado": false 
+    } 
+  ], 
+  "ultima_actualizacion": "2026-05-18T10:00:00Z" 
+} 
+Consultas de alto valor analítico: 
+Consulta operativa — encuentra todos los vehículos con deudas activas: 
+javascript 
+--- Page 4 ---
+db.vehiculos_historial.find({ "tiene_deuda_activa": true }) 
+Pipeline — cartera por cobrar agrupada por departamento: 
+javascript 
+db.vehiculos_historial.aggregate([ 
+  { $unwind: "$multas" }, 
+  { $match: { "multas.pagado": false } }, 
+  { $group: { _id: "$multas.departamento", cartera_por_cobrar: { $sum: "$multas.valor_multa" }, 
+total_infracciones: { $sum: 1 } } }, 
+  { $sort: { cartera_por_cobrar: -1 } } 
+]) 
+ 
+4.  Arquitectura en la Nube (AWS Serverless) 
+Para darle al SIMIT capacidad de crecer sin depender de servidores físicos, se diseñó una 
+infraestructura completamente serverless en Amazon Web Services (AWS). El flujo va 
+desde que un administrador carga un archivo CSV con reportes masivos, hasta que un 
+ciudadano consulta su placa en tiempo real: 
+• El ciudadano hace una consulta desde el portal web → pasa por API Gateway → 
+llega a una Lambda que consulta DynamoDB en menos de 10milisegundos. 
+• El administrador carga un CSV a S3 → eso dispara automáticamente una Lambda 
+ETL que procesa los datos → actualiza DynamoDB (caché) y RDS PostgreSQL 
+(transaccional). 
+• AWS IAM, Secrets Manager y CloudWatch se encargan de la seguridad, el cifrado 
+de credenciales y el monitoreo. 
+Evidencia de despliegue (AWS CLI): 
+BASH 
+# Bucket S3 para ingesta de archivos CSV 
+aws s3api create-bucket --bucket simit-data-lake-csv --region us-east-1 
+ 
+# Tabla NoSQL en DynamoDB particionada por placa 
+aws dynamodb create-table \ 
+    --table-name VehiculosHistorial \ 
+    --attribute-definitions AttributeName=placa,AttributeType=S \ 
+    --key-schema AttributeName=placa,KeyType=HASH \ 
+    --billing-mode PAY_PER_REQUEST --region us-east-1 
+ 
+# Guardado encriptado de credenciales en Secrets Manager 
+aws secretsmanager create-secret --name db-password-simit --secret-string "SuperSecret123!" 
+4.1 Costos Operativos (OPEX) 
+Los costos incluyen IVA del 19% sobre servicios digitales y carga prestacional del 52% 
+sobre el salario del ingeniero. 
+--- Page 5 ---
+Infraestructura Cloud AWS (mensual): 
+• API Gateway + Lambda: $5.00 USD 
+• DynamoDB: $15.00 USD 
+• S3 (Data Lake): $12.00 USD 
+• RDS PostgreSQL Multi-AZ: $140.00 USD 
+• Transferencia de datos: $9.00 USD 
+• Subtotal: $181.00 USD + IVA ($34.39 USD) = $215.39 USD (~$904,638 COP) 
+Talento humano (mensual): 
+• Ingeniero Cloud/Datos (medio tiempo): $2,500,000 COP 
+• Prestaciones sociales (52%): $1,300,000 COP 
+• Total talento: $3,800,000 COP 
+Costo operativo total: 
+• Mensual: ~$4,704,638 COP 
+• Anual (OPEX): $56,455,656 COP 
+ 
+4.2 Retorno de Inversión (ROI) 
+El beneficio financiero viene de recuperar pagos que antes se perdían cuando la plataforma 
+se caía. Con un uptime del 99.99%, los ciudadanos pueden completar sus pagos sin 
+interrupciones. 
+• Escenario conservador (recuperar el 1% de pagos perdidos): Con un recaudo 
+potencial de $3.000 millones COP mensuales a nivel nacional, recuperar apenas el 
+1% genera $360,000,000 COP adicionales al año. 
+• Escenario optimista (recuperar el 3% con alta disponibilidad y campañas): Soportar 
+picos de fin de mes y activar notificaciones incrementa el recaudo un 3% es decir, 
+$1,080,000,000 COP adicionales al año. 
+ 
+5.  Marco Legal y de Calidad de Datos 
+• Ley 1581 de 2012 y Decreto 1377 de 2013: Aunque las multas no registran 
+nombres, combinar la placa con la ubicación geográfica puede identificar a una 
+persona indirectamente. Por eso se implementa enmascaramiento dinámico de 
+placas y cifrado de credenciales en la nube. 
+--- Page 6 ---
+• Ley 1266 de 2008 (Habeas Data): Exige que la información de deudas sea exacta y 
+actualizada. La normalización en SQL y la actualización asíncrona en NoSQL 
+garantizan que si alguien paga su multa, su estado cambie en tiempo real. 
+• ISO/IEC 27001: Se garantiza mediante cifrado de datos en tránsito y en reposo, y 
+uso de roles IAM con permisos mínimos. 
+• ISO/IEC 25012: Los procesos automáticos de limpieza estandarizan los nombres de 
+municipios, evitando inconsistencias en los análisis. 
+ 
+5.1 Consideraciones Éticas, Sesgos y Explicabilidad 
+• Sesgos geográficos: Mostrar que una ciudad tiene más deuda no significa que sea 
+más "irresponsable". Hay que interpretar esos datos junto con factores externos 
+como el tamaño de la población o la infraestructura de control vial, para no generar 
+conclusiones injustas. 
+• Explicabilidad: Cualquier modelo analítico (como el Ranking de Deudores) debe ser 
+transparente: el ciudadano tiene derecho a saber exactamente qué multas y de qué 
+años se usaron para calcular su deuda total. 
+5.2 Resultados e Insights de Negocio 
+Consulta 1 — Ranking de mora por ciudad: 
+SQL 
+SELECT CIUDAD, DEPARTAMENTO, SUM(VALOR_MULTA) AS DEUDA_TOTAL, 
+       RANK() OVER (ORDER BY SUM(VALOR_MULTA) DESC) AS RANKING_MORA 
+FROM Historial_de_Multas_reportados_en_el_SIMIT 
+WHERE PAGADO_SI_NO = 'NO' GROUP BY CIUDAD LIMIT 5; 
+Resultados: 
+BOGOTA D.C.  [===================================================] 
+$3,474,712 COP (Rank 1) 
+CALI         [========================] $1,613,324 COP (Rank 2) 
+BARRANQUILLA [====================] $1,353,246 COP (Rank 3) 
+MEDELLIN     [===================] $1,347,859 COP (Rank 4) 
+CARTAGENA    [=====] $400,299 COP (Rank 5) 
+• Bogotá (Rank 1): Es el mayor foco de deuda del país. La FCM debería priorizar 
+campañas de descuento o amnistía enfocadas en la capital. 
+• Cali (Rank 2): Segundo foco más grande. Se sugiere coordinar planes de cobro 
+presencial y digital en el Valle del Cauca. 
+• Barranquilla y Medellín (Ranks 3 y 4): Tienen montos muy similares, por lo que se 
+podrían unificar esfuerzos publicitarios digitales para ambas ciudades. 
+• Cartagena (Rank 5): Tiene una deuda notablemente menor que las demás, lo que 
+puede indicar mejor comportamiento de pago o menor concentración vehicular. 
+--- Page 7 ---
+Consulta 2 — Validación del enmascaramiento de datos: 
+SQL 
+SELECT * FROM Vista_Privacidad_SIMIT LIMIT 3; 
+Resultados: 
+PLACA_PROTEGIDA: MIK*** | VALOR_MULTA: 414058 | DEPARTAMENTO: 
+Santander 
+PLACA_PROTEGIDA: IBF*** | VALOR_MULTA: 0      | DEPARTAMENTO: Meta 
+PLACA_PROTEGIDA: AUW*** | VALOR_MULTA: 877803 | DEPARTAMENTO: 
+Cauca 
+El enmascaramiento funciona correctamente: el equipo analítico puede trabajar con los 
+datos financieros sin comprometer la privacidad de los conductores. 
+6. CONCLUSIONES ESPECÍFICAS:  
+  Calidad de Datos: El proceso de limpieza y normalización (como unificar todo bajo 
+'BOGOTA D.C.' y validar que los valores de multa sean positivos) eliminó duplicados, 
+inconsistencias en búsquedas regionales y errores en los estados de deuda de los 
+ciudadanos, dando una base de datos confiable y sin errores.  
+ 
+  Escalabilidad y Ahorro de Costos en la Nube (AWS Serverless): Migrar a una 
+arquitectura 100% Serverless (AWS Lambda, S3, API Gateway y MongoDB) demostró ser 
+una solución eficiente y capaz de aguantar picos de tráfico altos (como campañas de cobro 
+o cierres de mes). Al pasar de servidores encendidos todo el tiempo a un modelo de pago 
+por uso (pay-per-request y cobro por milisegundos de cómputo), se logró un costo de 
+infraestructura muy bajo (~$215.39 USD/mes), reduciendo significativamente los gastos 
+operativos de la organización.  
+ 
+  Privacidad desde el Diseño y Cumplimiento Legal: La implementación de la vista 
+Vista_Privacidad_SIMIT con enmascaramiento dinámico de placas (MIK***) y el cifrado 
+de contraseñas con AWS Secrets Manager demostraron que proteger los datos no tiene que 
+frenar el análisis. El proyecto logró un equilibrio clave: cumplir con la Ley 1581 de 2012 
+(Protección de Datos Personales) y la ISO 27001, sin impedir que las autoridades de 
+tránsito hagan análisis de recaudo por región sin vulnerar el Habeas Data de los 
+conductores.  
+  Viabilidad Financiera y Rentabilidad (ROI): El análisis financiero mostró que optimizar 
+las bases de datos no es un gasto de soporte, sino una inversión estratégica. Con un costo 
+operativo anual de $56,455,656 COP (incluyendo infraestructura en la nube, impuestos y 
+talento técnico con prestaciones), el proyecto se paga solo desde el principio. Incluso en el 
+escenario más conservador (recuperar apenas el 1% de los pagos perdidos por caídas del 
+sistema), se proyecta un ROI del 537% ($360 millones COP adicionales al año), lo que 
+confirma que el proyecto es financieramente viable y rentable. 
+--- Page 8 ---
+7. Conclusión General 
+Modernizar el SIMIT con una base de datos híbrida (PostgreSQL para transacciones y 
+MongoDB/DynamoDB como caché de consulta) junto con una arquitectura serverless en 
+AWS es una inversión que vale la pena en todos los sentidos. Tecnológicamente, elimina 
+los “cuellos de botella”, reduce la latencia a milisegundos y garantiza una disponibilidad 
+del 99.99%. Legalmente, protege el Habeas Data de los ciudadanos cumpliendo la Ley 
+1581. Financieramente, genera un ROI del 537% en el escenario más conservador. Todo 
+esto demuestra que esta migración no es un gasto, sino una herramienta rentable y eficiente 
+para el Estado. 
+ 

@@ -1,0 +1,54 @@
+{
+  "coleccion": "vehiculos_historial",
+  "descripcion": "Scripts NoSQL para MongoDB (Atlas) - Proyecto SIMIT",
+  
+  "1_datos_iniciales_ejemplo": [
+    {"_id": "MIK715", "placa": "MIK715", "tiene_deuda_activa": false, "total_deuda": 0, "multas": [{"vigencia": 2019, "fecha_multa": "2019-01-25", "valor_multa": 414058, "departamento": "Santander", "ciudad": "Bucaramanga", "pagado": true}]},
+    {"_id": "AUW697", "placa": "AUW697", "tiene_deuda_activa": true, "total_deuda": 877803, "multas": [{"vigencia": 2020, "fecha_multa": "2020-12-08", "valor_multa": 877803, "departamento": "Cauca", "ciudad": "Mercaderes", "pagado": false}]}
+  ],
+
+  "2_consulta_operativa_filtro": {
+    "descripcion": "Buscar todos los vehículos que tienen deudas activas sin pagar",
+    "query": { "tiene_deuda_activa": true }
+  },
+
+  "3_aggregation_financiera": {
+    "descripcion": "Pipeline de Aggregation: Calcular la cartera por cobrar agrupada por departamento",
+    "pipeline": [
+      {
+        "$unwind": { "path": "$multas" }
+      },
+      {
+        "$match": { "multas.pagado": false }
+      },
+      {
+        "$group": {
+          "_id": "$multas.departamento",
+          "cartera_por_cobrar": { "$sum": "$multas.valor_multa" },
+          "total_infracciones": { "$sum": 1 }
+        }
+      },
+      {
+        "$sort": { "cartera_por_cobrar": -1 }
+      }
+    ]
+  },
+
+  "4_aggregation_temporal": {
+    "descripcion": "Pipeline de Aggregation: Contar volumen de multas emitidas por año (Vigencia)",
+    "pipeline": [
+      {
+        "$unwind": { "path": "$multas" }
+      },
+      {
+        "$group": {
+          "_id": "$multas.vigencia",
+          "multas_emitidas": { "$sum": 1 }
+        }
+      },
+      {
+        "$sort": { "_id": -1 }
+      }
+    ]
+  }
+}

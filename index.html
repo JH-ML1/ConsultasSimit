@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMIT - Modernización de Arquitectura de Comparendos</title>
+    
+    <!-- Fonts and Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Background Glow Blobs -->
+    <div class="glow-container">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+        <div class="glow-3"></div>
+    </div>
+
+    <!-- Mobile hamburger menu button -->
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fa-solid fa-database" style="color: white; font-size: 1.2rem;"></i>
+            </div>
+            <div>
+                <h1 class="logo-text">SIMIT<span>Cloud</span></h1>
+                <span class="logo-tag">SQL & NoSQL</span>
+            </div>
+        </div>
+        
+        <nav>
+            <a href="#" class="nav-item active" data-tab="inicio">
+                <i class="fa-solid fa-house"></i> Visión General
+            </a>
+            <a href="#" class="nav-item" data-tab="portal">
+                <i class="fa-solid fa-magnifying-glass"></i> Portal Ciudadano
+            </a>
+            <a href="#" class="nav-item" data-tab="analitica">
+                <i class="fa-solid fa-chart-column"></i> Módulo Analítico
+            </a>
+            <a href="#" class="nav-item" data-tab="calculadora">
+                <i class="fa-solid fa-calculator"></i> Costeo & ROI Cloud
+            </a>
+            <a href="#" class="nav-item" data-tab="legal">
+                <i class="fa-solid fa-scale-balanced"></i> Marco Legal & Ético
+            </a>
+            <a href="#" class="nav-item" data-tab="repositorio">
+                <i class="fa-solid fa-folder-open"></i> Scripts & Código
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="status">
+                <div class="status-dot"></div>
+                <span id="db-status-text">Cargando base datos...</span>
+            </div>
+            <div class="version">Versión 1.2.0 (Serverless)</div>
+        </div>
+    </aside>
+
+    <!-- Main View Window -->
+    <main>
+        
+        <!-- PESTAÑA 1: INICIO / VISIÓN GENERAL -->
+        <section id="inicio" class="tab-content active">
+            <header>
+                <div class="header-pre">Proyecto Integrador Final</div>
+                <h2 class="header-title">Arquitectura Híbrida para la Gestión de Comparendos</h2>
+                <p class="header-desc">
+                    Modernización del sistema SIMIT de la Federación Colombiana de Municipios. Separamos el procesamiento transaccional (SQL) de las consultas masivas ciudadanas utilizando una caché documental (NoSQL) sobre infraestructura serverless de AWS.
+                </p>
+            </header>
+            
+            <!-- Statistics Row -->
+            <div class="grid-cols-4">
+                <div class="card card-blue">
+                    <div class="card-title blue"><i class="fa-solid fa-car"></i> Vehículos (RUNT)</div>
+                    <div class="stat-value">> 21.3M</div>
+                    <div class="stat-unit">Registros a nivel nacional</div>
+                    <div class="stat-sub">Parque automotor activo en Colombia</div>
+                </div>
+                <div class="card card-purple">
+                    <div class="card-title purple"><i class="fa-solid fa-receipt"></i> Multas Históricas</div>
+                    <div class="stat-value">> 25.2M</div>
+                    <div class="stat-unit">Comparendos registrados</div>
+                    <div class="stat-sub">Muestra local: 100,000 registros</div>
+                </div>
+                <div class="card card-green">
+                    <div class="card-title green"><i class="fa-solid fa-gauge-high"></i> Tiempo de Respuesta</div>
+                    <div class="stat-value">< 10 ms</div>
+                    <div class="stat-unit">En consultas por placa (NoSQL)</div>
+                    <div class="stat-sub">Antes: > 3.2s debido a JOINs pesados</div>
+                </div>
+                <div class="card card-orange">
+                    <div class="card-title orange"><i class="fa-solid fa-globe"></i> Disponibilidad (Uptime)</div>
+                    <div class="stat-value">99.99%</div>
+                    <div class="stat-unit">Alta disponibilidad garantizada</div>
+                    <div class="stat-sub">AWS Multi-AZ & Serverless Computing</div>
+                </div>
+            </div>
+
+            <!-- Architecture Explorer -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-title blue" style="justify-content: space-between;">
+                    <span><i class="fa-solid fa-network-wired"></i> Arquitectura del Sistema Serverless en AWS</span>
+                    <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">Haz clic en los componentes para ver detalles</span>
+                </div>
+                
+                <div class="architecture-container">
+                    <!-- Custom SVG representing AWS Architecture -->
+                    <svg class="arch-svg" width="800" height="380" viewBox="0 0 800 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Definitions for arrow markers and gradients -->
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+                            </marker>
+                            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+                            </marker>
+                            <linearGradient id="roi-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#8b5cf6" />
+                                <stop offset="100%" stop-color="#ec4899" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- GRID LINES (BACKGROUND SUBTLE) -->
+                        <path d="M 0 190 L 800 190" stroke="rgba(255,255,255,0.02)" stroke-dasharray="4 4" />
+
+                        <!-- CONNECTIONS (FLOW ARROWS) -->
+                        <!-- Admin Flow -->
+                        <path d="M 120 80 L 195 80" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrow-blue)" />
+                        <path d="M 285 80 L 400 80" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-blue)" />
+                        <path d="M 445 60 L 515 40" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+                        <path d="M 445 100 L 515 120" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+                        
+                        <!-- Citizen Flow -->
+                        <path d="M 120 280 L 195 280" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)" />
+                        <path d="M 285 280 L 400 280" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)" />
+                        <path d="M 460 280 L 515 250" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)" />
+                        <path d="M 540 160 L 540 210" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="2 2" />
+
+                        <!-- FLOW LABELS -->
+                        <text x="130" y="65" fill="#60a5fa" font-size="9" font-family="Outfit" font-weight="bold">SUBIR CSV</text>
+                        <text x="130" y="265" fill="#34d399" font-size="9" font-family="Outfit" font-weight="bold">CONSULTAR PLACA</text>
+                        <text x="310" y="65" fill="#60a5fa" font-size="9" font-family="Outfit" font-weight="bold">PROCESAR ETL</text>
+                        <text x="310" y="265" fill="#34d399" font-size="9" font-family="Outfit" font-weight="bold">ENVIAR PETICIÓN</text>
+                        <text x="495" y="190" fill="#94a3b8" font-size="9" font-family="Outfit" font-weight="bold">SINCRONIZAR</text>
+
+                        <!-- ADMIN PORTAL NODE -->
+                        <g class="arch-node" id="node-admin">
+                            <rect x="20" y="40" width="100" height="80" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+                            <text x="70" y="75" fill="#f8fafc" font-size="11" font-family="Outfit" font-weight="bold" text-anchor="middle">FCM Admin</text>
+                            <text x="70" y="93" fill="#64748b" font-size="9" font-family="Outfit" text-anchor="middle">Carga de CSVs</text>
+                            <circle cx="70" cy="50" r="4" fill="#3b82f6" />
+                        </g>
+
+                        <!-- AMAZON S3 NODE -->
+                        <g class="arch-node" id="node-s3">
+                            <rect x="200" y="40" width="85" height="80" rx="10" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5" />
+                            <text x="242" y="78" fill="#60a5fa" font-size="11" font-family="Outfit" font-weight="bold" text-anchor="middle">Amazon S3</text>
+                            <text x="242" y="96" fill="#94a3b8" font-size="8" font-family="Outfit" text-anchor="middle">Data Lake Histórico</text>
+                            <circle cx="242" cy="53" r="5" fill="#3b82f6" />
+                        </g>
+
+                        <!-- AWS LAMBDA ETL NODE -->
+                        <g class="arch-node" id="node-lambda-etl">
+                            <rect x="402" y="40" width="85" height="80" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+                            <text x="444" y="78" fill="#fbbf24" font-size="11" font-family="Outfit" font-weight="bold" text-anchor="middle">AWS Lambda</text>
+                            <text x="444" y="96" fill="#94a3b8" font-size="8" font-family="Outfit" text-anchor="middle">ETL de Limpieza</text>
+                            <polygon points="444,48 448,56 440,56" fill="#f59e0b" />
+                        </g>
+
+                        <!-- RDS POSTGRESQL NODE -->
+                        <g class="arch-node" id="node-rds">
+                            <rect x="522" y="10" width="105" height="60" rx="10" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5" />
+                            <text x="574" y="38" fill="#60a5fa" font-size="11" font-family="Outfit" font-weight="bold" text-anchor="middle">RDS PostgreSQL</text>
+                            <text x="574" y="52" fill="#94a3b8" font-size="8" font-family="Outfit" text-anchor="middle">Core Transaccional Multi-AZ</text>
+                        </g>
+
+                        <!-- DYNAMODB CACHE NODE -->
+                        <g class="arch-node" id="node-dynamodb">
+                            <rect x="522" y="100" width="105" height="60" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+                            <text x="574" y="128" fill="#34d399" font-size="11" font-family="Outfit" font-weight="bold" text-anchor="middle">Amazon DynamoDB</text>
+                            <text x="574" y="142" fill="#94a3b8" font-size="8" font-family="Outfit" text-anchor="middle">Caché NoSQL por Placa</text>
+                        </g>
+
+                        <!-- CITIZEN PORTAL NODE -->
+                        <g class="arch-node" id="node-citizen">
+                            <rect x="20" y="240" width="100" height="80" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+                            <text x="70" y="275" fill="#f8fafc" font-size="11" font-family="Outfit" font-weight="bold" text-anchor="middle">Portal Web SIMIT</text>
+                            <text x="70" y="293" fill="#64748b" font-size="9" font-family="Outfit" text-anchor="middle">Consulta Ciudadana</text>
+                            <circle cx="70" cy="250" r="4" fill="#10b981" />
+                        </g>
+
+                        <!-- API GATEWAY NODE -->
+                        <g class="arch-node" id="node-gateway">
+                            <rect x="200" y="240" width="85" height="80" rx="10" fill="#0f172a" stroke="#8b5cf6" stroke-width="1.5" />
+                            <text x="242" y="278" fill="#a78bfa" font-size="11" font-family="Outfit" font-weight="bold" text-anchor="middle">API Gateway</text>
+                            <text x="242" y="296" fill="#94a3b8" font-size="8" font-family="Outfit" text-anchor="middle">Enrutador Seguro</text>
+                            <polygon points="238,248 246,248 242,254" fill="#8b5cf6" />
+                        </g>
+
+                        <!-- AWS LAMBDA QUERY NODE -->
+                        <g class="arch-node" id="node-lambda-query">
+                            <rect x="402" y="240" width="85" height="80" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+                            <text x="444" y="278" fill="#fbbf24" font-size="11" font-family="Outfit" font-weight="bold" text-anchor="middle">AWS Lambda</text>
+                            <text x="444" y="296" fill="#94a3b8" font-size="8" font-family="Outfit" text-anchor="middle">Consulta Rápida O(1)</text>
+                            <polygon points="444,248 448,256 440,256" fill="#f59e0b" />
+                        </g>
+
+                        <!-- MONITORS, SECRETS, IAM BLOCK -->
+                        <g class="arch-node" id="node-security">
+                            <rect x="670" y="55" width="110" height="230" rx="10" fill="#0b0f19" stroke="#1e293b" stroke-width="1.5" />
+                            <text x="725" y="80" fill="#f8fafc" font-size="11" font-family="Outfit" font-weight="bold" text-anchor="middle">Gobernanza &</text>
+                            <text x="725" y="95" fill="#f8fafc" font-size="11" font-family="Outfit" font-weight="bold" text-anchor="middle">Seguridad</text>
+                            
+                            <!-- IAM Sub-node -->
+                            <rect x="680" y="115" width="90" height="35" rx="5" fill="#111827" stroke="rgba(255,255,255,0.05)" />
+                            <text x="725" y="136" fill="#94a3b8" font-size="9" font-family="Outfit" font-weight="bold" text-anchor="middle">AWS IAM</text>
+                            
+                            <!-- Secrets Manager -->
+                            <rect x="680" y="160" width="90" height="35" rx="5" fill="#111827" stroke="rgba(255,255,255,0.05)" />
+                            <text x="725" y="181" fill="#94a3b8" font-size="8" font-family="Outfit" font-weight="bold" text-anchor="middle">AWS Secrets Mgr</text>
+
+                            <!-- CloudWatch -->
+                            <rect x="680" y="205" width="90" height="35" rx="5" fill="#111827" stroke="rgba(255,255,255,0.05)" />
+                            <text x="725" y="226" fill="#94a3b8" font-size="9" font-family="Outfit" font-weight="bold" text-anchor="middle">CloudWatch</text>
+                        </g>
+                    </svg>
+                </div>
+                
+                <!-- Description cards for nodes (toggled by JS) -->
+                <div class="arch-node-desc active" data-node="node-admin">
+                    <h4>💼 Ingesta y Operación (FCM Admin)</h4>
+                    <p>La Federación Colombiana de Municipios (FCM) recopila reportes masivos de multas y comparendos de tránsito generados por todas las secretarías del país y los consolida en archivos estructurados CSV para su ingesta.</p>
+                </div>
+                <div class="arch-node-desc" data-node="node-s3">
+                    <h4>🪣 Almacenamiento Seguro (Amazon S3 Data Lake)</h4>
+                    <p>Los archivos CSV de recaudo masivo se cargan en un bucket cifrado de Amazon S3, el cual actúa como nuestro lago de datos histórico, conservando la trazabilidad de todos los comparendos reportados desde el inicio.</p>
+                </div>
+                <div class="arch-node-desc" data-node="node-lambda-etl">
+                    <h4>⚙️ ETL Serverless de Normalización (AWS Lambda)</h4>
+                    <p>La carga del archivo CSV en S3 dispara un trigger que ejecuta una función AWS Lambda en milisegundos. Esta limpia y normaliza los datos (e.g. unifica nombres de ciudades según ISO/IEC 25012 y valida que no haya multas negativas según RN_002), poblando asíncronamente las bases SQL y NoSQL de forma concurrente.</p>
+                </div>
+                <div class="arch-node-desc" data-node="node-rds">
+                    <h4>🐘 Consistencia Relacional (Amazon RDS PostgreSQL)</h4>
+                    <p>PostgreSQL opera en una instancia <b>db.t3.medium Multi-AZ</b> de alta disponibilidad como nuestro core transaccional robusto, asegurando total atomicidad y consistencia ACID para registros de pagos en tiempo real, auditorías y accesos del personal de tránsito.</p>
+                </div>
+                <div class="arch-node-desc" data-node="node-dynamodb">
+                    <h4>⚡ Escalabilidad de Lecturas (Amazon DynamoDB / Caché MongoDB)</h4>
+                    <p>Se utiliza un modelo NoSQL estructurado en documentos anidados indexados por placa. Al consultar un vehículo, todas sus multas e infracciones se recuperan en una sola lectura O(1) directa, eliminando los bloqueos por JOINs pesados que saturaban el sistema en el modelo relacional tradicional.</p>
+                </div>
+                <div class="arch-node-desc" data-node="node-citizen">
+                    <h4>🖥️ Portal de Consulta Ciudadana</h4>
+                    <p>La interfaz pública mediante la cual 1.5 millones de ciudadanos acceden mensualmente para verificar su saldo, estados de comparendos y realizar pagos. Gracias a la caché NoSQL, la plataforma responde instantáneamente evitando caídas.</p>
+                </div>
+                <div class="arch-node-desc" data-node="node-gateway">
+                    <h4>🔒 Pasarela de API Segura (Amazon API Gateway)</h4>
+                    <p>El portal web se comunica a través de APIs REST seguras gestionadas por API Gateway, que restringe los límites de solicitudes (throttling), valida tokens y enruta de forma segura los endpoints a las funciones de consulta correspondientes.</p>
+                </div>
+                <div class="arch-node-desc" data-node="node-lambda-query">
+                    <h4>⚡ Función de Búsqueda Rápida (AWS Lambda Query)</h4>
+                    <p>Una función Lambda ultrarrápida e independiente de consultas que atiende las búsquedas del portal web por número de placa, extrayendo la información estructurada de la caché NoSQL en menos de 10 milisegundos.</p>
+                </div>
+                <div class="arch-node-desc" data-node="node-security">
+                    <h4>🛡️ Gobernanza de Seguridad (IAM, Secrets Manager, CloudWatch)</h4>
+                    <p><b>AWS IAM</b> restringe los accesos bajo el principio de mínimos privilegios; <b>Secrets Manager</b> encripta las contraseñas de las bases de datos transaccionales, y <b>CloudWatch</b> monitorea en tiempo real todas las invocaciones para detectar anomalías o picos de latencia.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA 2: PORTAL CIUDADANO (NO SQL vs SQL) -->
+        <section id="portal" class="tab-content">
+            <header>
+                <div class="header-pre">Simulador de Portal Web SIMIT</div>
+                <h2 class="header-title">Consulta de Infracciones de Tránsito</h2>
+                <p class="header-desc">
+                    Busca una placa vehicular para verificar cómo se organiza y recupera la información. Compara en tiempo real la caché de documentos anidados (NoSQL) con las consultas relacionales tradicionales (SQL).
+                </p>
+            </header>
+
+            <div>
+                <!-- Search bar -->
+                <div class="search-box-wrapper">
+                    <input type="text" id="plate-input" class="search-input" placeholder="Ej: MIK715, AUW697..." maxlength="10" value="MIK715">
+                    <button id="search-btn" class="search-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i> Consultar
+                    </button>
+                </div>
+
+                <!-- Quick plates tags -->
+                <div class="quick-plates">
+                    <span>Placas de Prueba:</span>
+                    <button class="plate-tag">MIK715</button>
+                    <button class="plate-tag">AUW697</button>
+                    <button class="plate-tag">IBF96B</button>
+                    <button class="plate-tag">FCW577</button>
+                    <button class="plate-tag">EVL11D</button>
+                    <button class="plate-tag">FOR75D</button>
+                </div>
+
+                <!-- Not Found Alert -->
+                <div id="portal-not-found" class="card" style="display: none; border-color: var(--color-orange); margin-bottom: 2rem;">
+                    <div class="card-title orange"><i class="fa-solid fa-triangle-exclamation"></i> Registro No Encontrado</div>
+                    <p>La placa <span class="plate-name" style="font-weight: 700; color: #fbbf24;"></span> no se encuentra en nuestra base de datos. Prueba con una de las placas sugeridas arriba.</p>
+                </div>
+
+                <!-- Results Wrapper -->
+                <div id="portal-results-wrapper">
+                    
+                    <!-- Debtor status banner -->
+                    <div id="debt-status-banner" class="debt-status-banner">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Side-by-side SQL & NoSQL views -->
+                    <div class="portal-results">
+                        
+                        <!-- Left Pane: NoSQL View and Performance -->
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <!-- Performance Card -->
+                            <div class="card card-blue perf-card">
+                                <div class="card-title blue">
+                                    <span><i class="fa-solid fa-bolt"></i> Rendimiento de la Consulta</span>
+                                </div>
+                                
+                                <div class="perf-bar-group">
+                                    <div class="perf-bar-label">
+                                        <span>NoSQL Document (Caché DynamoDB / MongoDB)</span>
+                                        <span id="nosql-latency-text" style="color: var(--color-green); font-weight: 700;">-- ms</span>
+                                    </div>
+                                    <div class="perf-bar-outer">
+                                        <div id="perf-bar-nosql" class="perf-bar-inner nosql"></div>
+                                    </div>
+                                </div>
+
+                                <div class="perf-bar-group">
+                                    <div class="perf-bar-label">
+                                        <span>SQL Relational JOIN Query (PostgreSQL)</span>
+                                        <span id="sql-latency-text" style="color: var(--color-red); font-weight: 700;">-- ms</span>
+                                    </div>
+                                    <div class="perf-bar-outer">
+                                        <div id="perf-bar-sql" class="perf-bar-inner sql"></div>
+                                    </div>
+                                </div>
+
+                                <div class="perf-factor">
+                                    🚀 La consulta NoSQL resolvió en menos de 10ms. Es <span id="latency-factor-val">--</span> más rápida al evitar los cruces relacionales.
+                                </div>
+                            </div>
+
+                            <!-- NoSQL Document JSON View -->
+                            <div class="card card-green">
+                                <div class="card-title green" style="justify-content: space-between;">
+                                    <span><i class="fa-solid fa-code"></i> Caché NoSQL (Formato de Documento MongoDB)</span>
+                                    <span style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-muted);">JSON O(1)</span>
+                                </div>
+                                <pre><code id="nosql-json-view" class="language-json"></code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Right Pane: SQL Relational View and Privacy Mode -->
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            
+                            <!-- Privacy compliance control card -->
+                            <div class="card card-orange">
+                                <div class="card-title orange"><i class="fa-solid fa-user-shield"></i> Protección de Privacidad (Ley 1581 de 2012)</div>
+                                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.4;">
+                                    Las consultas públicas enmascaran automáticamente los últimos 3 caracteres de las placas vehiculares (ej: <b>MIK***</b>) para proteger los datos personales del propietario en análisis abiertos.
+                                </p>
+                                <div class="toggle-container">
+                                    <label class="switch">
+                                        <input type="checkbox" id="privacy-toggle" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span>Enmascaramiento Dinámico Activo</span>
+                                </div>
+                            </div>
+
+                            <!-- SQL relational tables representation -->
+                            <div class="card card-purple">
+                                <div class="card-title purple">
+                                    <span><i class="fa-solid fa-table"></i> Vista Relacional SQL (Tablas Normalizadas)</span>
+                                </div>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+                                    Representación de filas físicas en la tabla relacional transaccional tras resolver el JOIN.
+                                </p>
+                                <div style="overflow-x: auto; border: 1px solid var(--card-border); border-radius: 8px;">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Placa</th>
+                                                <th>Vig.</th>
+                                                <th>Fecha</th>
+                                                <th>Valor</th>
+                                                <th>Depto.</th>
+                                                <th>Ciudad</th>
+                                                <th>Pag.</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="sql-table-body">
+                                            <!-- Populated by JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PESTAÑA 3: MÓDULO ANALÍTICO & CALIDAD -->
+        <section id="analitica" class="tab-content">
+            <header>
+                <div class="header-pre">Módulo Analítico FCM</div>
+                <h2 class="header-title">Analítica del Recaudo e Infracciones de Tránsito</h2>
+                <p class="header-desc">
+                    Visualiza y analiza el estado financiero de la cartera nacional por cobrar. Explora cómo afecta la calidad de datos en la generación de reportes y toma de decisiones.
+                </p>
+            </header>
+
+            <!-- Quality Normalization Control Row -->
+            <div class="card" style="margin-bottom: 1.5rem; border-color: rgba(59, 130, 246, 0.2);">
+                <div class="quality-control-bar">
+                    <div style="flex: 1 1 300px;">
+                        <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; color: #60a5fa;">
+                            🧪 Simulación de Calidad de Datos (Estándar ISO/IEC 25012)
+                        </h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.4;">
+                            Los organismos de tránsito locales envían reportes con múltiples variaciones de nombres (ej: <i>Bogota, BOGOTA, Bogota D.C.</i>). Active la normalización para verificar cómo el proceso de ETL consolida los registros bajo el formato estándar <b>'BOGOTA D.C.'</b>.
+                        </p>
+                    </div>
+                    <div style="flex-shrink: 0;">
+                        <div class="toggle-container" style="background-color: rgba(255,255,255,0.02); padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--card-border);">
+                            <label class="switch">
+                                <input type="checkbox" id="norm-toggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <span style="color: var(--text-primary);">Normalización Geográfica</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Charts Grid -->
+            <div class="grid-cols-2">
+                <!-- Top Cities -->
+                <div class="card card-blue" style="height: 350px; display: flex; flex-direction: column;">
+                    <div class="card-title blue"><i class="fa-solid fa-city"></i> Ranking de Cartera Morosa por Ciudad</div>
+                    <div style="flex-grow: 1; position: relative;">
+                        <canvas id="chart-cities"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Departments -->
+                <div class="card card-purple" style="height: 350px; display: flex; flex-direction: column;">
+                    <div class="card-title purple"><i class="fa-solid fa-map-location-dot"></i> Ranking de Cartera por Departamento</div>
+                    <div style="flex-grow: 1; position: relative;">
+                        <canvas id="chart-depts"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-cols-2">
+                <!-- Fines issued by year -->
+                <div class="card card-green" style="height: 280px; display: flex; flex-direction: column;">
+                    <div class="card-title green"><i class="fa-solid fa-calendar-days"></i> Infracciones por Año (Vigencia)</div>
+                    <div style="flex-grow: 1; position: relative;">
+                        <canvas id="chart-years"></canvas>
+                    </div>
+                </div>
+
+                <!-- Side-by-Side Queries (SQL vs NoSQL code snippets) -->
+                <div class="card card-orange" style="height: 280px; display: flex; flex-direction: column;">
+                    <div class="card-title orange"><i class="fa-solid fa-terminal"></i> Consulta Analítica Detrás del Reporte</div>
+                    <div style="flex-grow: 1; display: flex; flex-direction: column; overflow: hidden;">
+                        <pre style="flex-grow: 1; margin: 0; max-height: none; font-size: 0.78rem; border-radius: 8px;"><code id="analytics-sql-code" class="language-sql"></code></pre>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PESTAÑA 4: CALCULADORA COSTOS Y ROI -->
+        <section id="calculadora" class="tab-content">
+            <header>
+                <div class="header-pre">Mapeo Financiero & OPEX</div>
+                <h2 class="header-title">Análisis de Costeo Cloud y Retorno de Inversión</h2>
+                <p class="header-desc">
+                    Calcula los costos de infraestructura serverless y el talento humano para la operación de la base de datos de comparendos. Ajuste los parámetros para proyectar el ROI ante escenarios reales.
+                </p>
+            </header>
+
+            <div class="grid-cols-2" style="align-items: stretch; gap: 2rem;">
+                
+                <!-- Left Column: Controls Sliders -->
+                <div class="card card-blue" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div class="card-title blue" style="margin-bottom: 1.5rem;">
+                            <span><i class="fa-solid fa-sliders"></i> Variables de Operación del SIMIT</span>
+                        </div>
+
+                        <!-- Preset Buttons -->
+                        <div class="preset-buttons" style="margin-bottom: 2rem;">
+                            <button id="preset-conservador" class="preset-btn">Escenario Conservador (Uptime + 1%)</button>
+                            <button id="preset-optimista" class="preset-btn">Escenario Optimista (Campañas + 3%)</button>
+                        </div>
+
+                        <!-- Slider: Monthly queries -->
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Tráfico Mensual (Consultas Ciudadanas)</span>
+                                <span id="queries-range-val" class="slider-val">1.5 M</span>
+                            </div>
+                            <input type="range" id="queries-range" class="roi-slider" min="500000" max="5000000" step="100000" value="1500000">
+                        </div>
+
+                        <!-- Slider: Exchange rate USD/COP -->
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Tasa de Cambio (1 USD)</span>
+                                <span id="exchange-range-val" class="slider-val">$ 4,200 COP</span>
+                            </div>
+                            <input type="range" id="exchange-range" class="roi-slider" min="3500" max="5000" step="50" value="4200">
+                        </div>
+
+                        <!-- Slider: Engineer Salary -->
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Salario Base Ingeniero Cloud (Medio Tiempo)</span>
+                                <span id="salary-range-val" class="slider-val">$ 2.5 M COP</span>
+                            </div>
+                            <input type="range" id="salary-range" class="roi-slider" min="1500000" max="5000000" step="100000" value="2500000">
+                        </div>
+
+                        <!-- Slider: Prestaciones y Seguridad Social -->
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Carga Prestacional & Seguridad Social Colombia</span>
+                                <span id="prestaciones-range-val" class="slider-val">52 %</span>
+                            </div>
+                            <input type="range" id="prestaciones-range" class="roi-slider" min="30" max="70" step="1" value="52">
+                        </div>
+
+                        <!-- Slider: Recaudo potencial mensual -->
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Recaudo Mensual Promedio SIMIT</span>
+                                <span id="recaudo-range-val" class="slider-val">$ 3.0 MM COP</span>
+                            </div>
+                            <input type="range" id="recaudo-range" class="roi-slider" min="1000000000" max="10000000000" step="200000000" value="3000000000">
+                        </div>
+
+                        <!-- Slider: Recovery Rate -->
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Porcentaje de Recaudo Rescatado por Alta Disponibilidad</span>
+                                <span id="recovery-range-val" class="slider-val">1.0 %</span>
+                            </div>
+                            <input type="range" id="recovery-range" class="roi-slider" min="0.1" fill="#fff" max="5.0" step="0.1" value="1.0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Results Dashboard -->
+                <div style="display: flex; flex-direction: column; gap: 2rem;">
+                    
+                    <!-- Live Metrics Display -->
+                    <div class="card card-purple">
+                        <div class="card-title purple" style="margin-bottom: 1.5rem;"><i class="fa-solid fa-square-poll-vertical"></i> Desglose de Gastos Operativos (OPEX)</div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 1.25rem;">
+                            <div class="cost-line">
+                                <span class="label">Costo Mensual Cloud AWS (Inc. 19% IVA)</span>
+                                <span class="value" id="calc-monthly-cloud">-- COP</span>
+                            </div>
+                            <div class="cost-line">
+                                <span class="label">Costo Mensual Ingeniero (Salario + Prest.)</span>
+                                <span class="value" id="calc-monthly-talent">-- COP</span>
+                            </div>
+                            <div class="cost-line total">
+                                <span class="label">Costo Operativo Mensual Total</span>
+                                <span class="value" id="calc-monthly-opex" style="color: var(--color-blue);">-- COP</span>
+                            </div>
+                        </div>
+
+                        <div style="height: 130px; position: relative;">
+                            <canvas id="chart-cost-breakdown"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- ROI Live Metrics & Gauge -->
+                    <div class="grid-cols-2" style="margin-bottom: 0; gap: 1.5rem;">
+                        
+                        <!-- Financial Summary -->
+                        <div class="card card-green" style="display: flex; flex-direction: column; justify-content: space-between; padding: 1.25rem;">
+                            <div>
+                                <div class="card-title green" style="font-size: 0.9rem; margin-bottom: 0.75rem;"><i class="fa-solid fa-sack-dollar"></i> Proyección Anual</div>
+                                
+                                <div style="margin-bottom: 0.75rem;">
+                                    <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Inversión Anual (OPEX)</div>
+                                    <div id="calc-annual-opex" style="font-size: 1.15rem; font-weight: 700; font-family: var(--font-mono); color: var(--text-primary);">-- COP</div>
+                                </div>
+
+                                <div style="margin-bottom: 0.75rem;">
+                                    <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Recaudo Rescatado Anual</div>
+                                    <div id="calc-annual-recovery" style="font-size: 1.15rem; font-weight: 700; font-family: var(--font-mono); color: var(--text-primary);">-- COP</div>
+                                </div>
+
+                                <div>
+                                    <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: bold;">Beneficio Neto Anual</div>
+                                    <div id="calc-annual-net" style="font-size: 1.2rem; font-weight: 800; font-family: var(--font-mono);">-- COP</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ROI Gauge Circle -->
+                        <div class="card card-purple" style="padding: 1.25rem; display: flex; align-items: center; justify-content: center;">
+                            <div class="roi-gauge-container">
+                                <div class="roi-circle">
+                                    <svg>
+                                        <circle cx="80" cy="80" r="70" class="bg"></circle>
+                                        <circle cx="80" cy="80" r="70" class="bar" id="roi-circle-bar" stroke="url(#roi-grad)"></circle>
+                                    </svg>
+                                    <div class="roi-number-container">
+                                        <div id="calc-roi-percent" class="roi-percent">--%</div>
+                                        <div class="roi-label">ROI Proyectado</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PESTAÑA 5: MARCO LEGAL & ÉTICO -->
+        <section id="legal" class="tab-content">
+            <header>
+                <div class="header-pre">Cumplimiento & Gobernanza</div>
+                <h2 class="header-title">Marco Legal, Calidad e Impacto Ético</h2>
+                <p class="header-desc">
+                    El desarrollo e implementación del SIMIT Cloud se basa en rigurosos estándares y normativas vigentes a nivel nacional e internacional para garantizar la confidencialidad, veracidad y calidad de la información pública.
+                </p>
+            </header>
+
+            <div class="legal-grid">
+                <!-- Ley 1581 -->
+                <div class="legal-card">
+                    <span class="legal-badge nac">Nacional</span>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #60a5fa;"><i class="fa-solid fa-shield-halved"></i> Ley 1581 de 2012</h3>
+                    <h4 style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase; font-weight: bold;">Protección de Datos Personales</h4>
+                    <p class="legal-desc">
+                        Regula el tratamiento de datos. En el SIMIT, aunque las multas no registran nombres en la vista pública, la placa vehicular se considera un dato de reidentificación indirecta. Mitigamos esto aplicando enmascaramiento dinámico (ej: MIK***) sobre la placa.
+                    </p>
+                </div>
+
+                <!-- Ley 1266 -->
+                <div class="legal-card">
+                    <span class="legal-badge nac">Nacional</span>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #60a5fa;"><i class="fa-solid fa-address-card"></i> Ley 1266 de 2008</h3>
+                    <h4 style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase; font-weight: bold;">Habeas Data Financiero</h4>
+                    <p class="legal-desc">
+                        Exige veracidad, exactitud y actualización oportuna en registros crediticios y deudas. Nuestra arquitectura serverless asegura que cuando un ciudadano realice un pago, su estado se actualice asíncronamente en tiempo real en la caché NoSQL, evitando reportes de mora incorrectos.
+                    </p>
+                </div>
+
+                <!-- Ley 527 -->
+                <div class="legal-card">
+                    <span class="legal-badge nac">Nacional</span>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #60a5fa;"><i class="fa-solid fa-file-contract"></i> Ley 527 de 1999</h3>
+                    <h4 style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase; font-weight: bold;">Comercio Electrónico y Firmas</h4>
+                    <p class="legal-desc">
+                        Define la validez de los mensajes de datos y transacciones virtuales. Garantizamos la validez y seguridad jurídica en pasarelas de pago de multas mediante cifrado en tránsito (HTTPS/TLS) y auditorías automatizadas sobre la base de datos PostgreSQL.
+                    </p>
+                </div>
+
+                <!-- ISO/IEC 27001 -->
+                <div class="legal-card">
+                    <span class="legal-badge int">Internacional</span>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #a78bfa;"><i class="fa-solid fa-lock"></i> ISO/IEC 27001</h3>
+                    <h4 style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase; font-weight: bold;">Seguridad de la Información</h4>
+                    <p class="legal-desc">
+                        Establece controles de confidencialidad e integridad. Protegemos las credenciales sensibles del sistema utilizando AWS Secrets Manager con rotación programada y cifrado KMS de AWS en reposo para todas las tablas.
+                    </p>
+                </div>
+
+                <!-- ISO/IEC 25012 -->
+                <div class="legal-card">
+                    <span class="legal-badge int">Internacional</span>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #a78bfa;"><i class="fa-solid fa-database"></i> ISO/IEC 25012</h3>
+                    <h4 style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase; font-weight: bold;">Estándar de Calidad de Datos</h4>
+                    <p class="legal-desc">
+                        Define la calidad del dato en bases de datos. El pipeline de ingesta implementa un proceso automatizado de limpieza de datos geográficos para unificar variaciones tipográficas en municipios (evitando duplicidades de datos y reportes erróneos en los rankings de cobros).
+                    </p>
+                </div>
+
+                <!-- Sesgos Geográficos -->
+                <div class="legal-card">
+                    <span class="legal-badge eth">Ética</span>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #fbbf24;"><i class="fa-solid fa-hand-holding-hand"></i> Sesgo Geográfico</h3>
+                    <h4 style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase; font-weight: bold;">Mitigación de Estigmatización</h4>
+                    <p class="legal-desc">
+                        Señalar a ciertos municipios como 'altamente morosos' genera sesgos. Proponemos cruzar siempre los rankings brutos de deudas con variables contextuales como la densidad poblacional y la cantidad de cámaras de fotomultas instaladas para evitar análisis sesgados.
+                    </p>
+                </div>
+
+                <!-- Explicabilidad Algorítmica -->
+                <div class="legal-card">
+                    <span class="legal-badge eth">Ética</span>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #fbbf24;"><i class="fa-solid fa-eye"></i> Explicabilidad</h3>
+                    <h4 style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase; font-weight: bold;">Trasparencia de Deuda</h4>
+                    <p class="legal-desc">
+                        Todo ciudadano tiene derecho a conocer el desglose exacto de su saldo en mora. La caché NoSQL almacena las infracciones en formato anidado, lo que nos permite renderizar inmediatamente cada comparendo con su fecha, lugar y valor detallado, garantizando plena transparencia.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA 6: REPOSITORIO DE CÓDIGO -->
+        <section id="repositorio" class="tab-content">
+            <header>
+                <div class="header-pre">Código del Proyecto</div>
+                <h2 class="header-title">Scripts Técnicos y Trazabilidad de Negocio</h2>
+                <p class="header-desc">
+                    Explora los archivos fuente del proyecto. Aquí se consolidan los DDL/DML de PostgreSQL, la estructura de agregación de MongoDB, la matriz de reglas de negocio y los scripts de despliegue en la nube.
+                </p>
+            </header>
+
+            <div class="repo-container">
+                
+                <!-- Left: File Selector Tree -->
+                <div class="repo-tree">
+                    <div class="repo-tree-header">Archivos del Proyecto</div>
+                    
+                    <button class="repo-item active" data-file="sql">
+                        <i class="fa-solid fa-file-code file sql"></i>
+                        <span>Consultas_SQL.txt</span>
+                    </button>
+                    
+                    <button class="repo-item" data-file="nosql">
+                        <i class="fa-solid fa-file-code file json"></i>
+                        <span>Script_NoSQL_SIMIT.json</span>
+                    </button>
+                    
+                    <button class="repo-item" data-file="rules">
+                        <i class="fa-solid fa-file-csv file csv"></i>
+                        <span>Reglas_de_Negocio.csv</span>
+                    </button>
+                    
+                    <button class="repo-item" data-file="resumen">
+                        <i class="fa-solid fa-file-lines file md"></i>
+                        <span>Resumen_NoSQL.md</span>
+                    </button>
+                </div>
+
+                <!-- Right: Content Code Viewer -->
+                <div class="repo-content">
+                    <div class="repo-file-header">
+                        <div>
+                            <div class="repo-file-title" id="repo-file-title-text">
+                                <i class="fa-solid fa-file-code" style="color: #3b82f6;"></i> Consultas_SQL.txt
+                            </div>
+                            <div class="repo-file-desc" id="repo-file-desc-text">
+                                Sentencias DDL y DML para limpieza, normalización e informes analíticos.
+                            </div>
+                        </div>
+                        <button class="copy-btn" id="copy-code-btn">
+                            <i class="fa-regular fa-copy"></i> Copiar Código
+                        </button>
+                    </div>
+                    
+                    <div class="repo-code-wrapper">
+                        <pre><code id="repo-code-block" class="language-sql"></code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Project Data Script & Controller Logic -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+
+    <!-- Mobile sidebar toggle -->
+    <script>
+    (function() {
+        const btn = document.getElementById('mobile-menu-btn');
+        const aside = document.querySelector('aside');
+        const overlay = document.getElementById('sidebar-overlay');
+        const icon = btn.querySelector('i');
+
+        function toggleSidebar() {
+            aside.classList.toggle('open');
+            overlay.classList.toggle('active');
+            if (aside.classList.contains('open')) {
+                icon.className = 'fa-solid fa-xmark';
+            } else {
+                icon.className = 'fa-solid fa-bars';
+            }
+        }
+
+        btn.addEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+
+        // Close sidebar when a nav item is clicked (mobile)
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                if (window.innerWidth <= 1024 && aside.classList.contains('open')) {
+                    toggleSidebar();
+                }
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

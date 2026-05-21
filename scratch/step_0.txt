@@ -1,0 +1,24 @@
+<USER_REQUEST>
+CONTEXTO DE LA INDUSTRIA: 
+Nuestro proyecto se desarrolla en el contexto de la gestión nacional de comparendos e infracciones de tránsito en Colombia, tomando como referencia la información reportada por el Sistema Integrado de Información sobre Multas y Sanciones por Infracciones de Tránsito (SIMIT), administrado por la Federación Colombiana de Municipios.
+El SIMIT tiene como función centralizar y administrar la información relacionada con multas y sanciones de tránsito registradas en diferentes municipios y departamentos del país, permitiendo a las entidades territoriales realizar procesos de consulta, seguimiento y control sobre los comparendos emitidos.
+Según cifras del RUNT, el parque automotor colombiano supera los 21.3 millones de vehículos en Colombia, el aumento constante de la movilidad urbana genera un incremento significativo en la cantidad de infracciones registradas cada año, lo que ha llevado a las entidades de tránsito a gestionar millones de registros asociados a comparendos y recaudo.
+Dentro de la información administrada por el sistema se encuentran datos relacionados con la placa del vehículo, fecha de la multa, valor económico de la sanción, ciudad, departamento, vigencia y estado de pago del comparendo. Estos datos permiten a las entidades realizar seguimiento al comportamiento del recaudo, monitorear obligaciones pendientes y apoyar procesos administrativos asociados al control del tránsito y cumplimiento de las normas viales.
+Debido al alto volumen de información y a la distribución geográfica de los registros a nivel nacional, resulta fundamental contar con herramientas tecnológicas que permitan almacenar, procesar y consultar los datos de manera eficiente, garantizando la disponibilidad y utilidad de la información para la toma de decisiones.
+PROBLEMA: 
+A pesar de contar con una gran cantidad de información relacionada con comparendos e infracciones de tránsito, las entidades encargadas de la gestión del recaudo enfrentan dificultades para
+<truncated 19498 bytes>
+arse en mayúsculas sostenidas. Cualquier variación del nombre de la capital (ej. Bogota, Bogotá) debe homologarse obligatoriamente a 'BOGOTA D.C.' para mantener la calidad de los datos y evitar duplicidades en los rankings analíticos.
+Integridad del Valor de Multa: El valor económico de cualquier comparendo (VALOR_MULTA) debe ser siempre un número entero positivo mayor o igual a cero. El sistema de base de datos rechazará automáticamente cualquier intento de registrar montos negativos.
+Privacidad y Enmascaramiento de Placas: En cumplimiento de la Ley 1581 de protección de datos, para cualquier consulta pública o extracción analítica, los últimos tres caracteres de la placa vehicular deben estar siempre enmascarados con asteriscos (ej. MIK***).
+Consolidación de Historial (NoSQL): Independientemente del número de infracciones asociadas a un vehículo, el sistema de caché rápida en la nube agrupará todas las multas en un único "documento anidado" bajo la llave principal de la placa, garantizando tiempos de lectura ultrarrápidos para el portal ciudadano.
+Estado Binario de Pagos: El estado de pago de una infracción debe ser estrictamente binario. En el modelo relacional solo se aceptarán los valores de texto 'SI' o 'NO', y en el modelo NoSQL se mapeará estrictamente como un valor booleano (true o false).
+Clasificación de Deuda Activa: Un vehículo será catalogado como "moroso" en el sistema en la nube si y solo si posee al menos una multa en su historial cuyo estado de pago sea falso. Si el ciudadano realiza el pago, este estado general debe recalcularse automáticamente a nivel nacional.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-05-20T21:58:15-05:00.
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to Gemini 3.5 Flash (High). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>

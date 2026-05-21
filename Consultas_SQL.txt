@@ -1,0 +1,65 @@
+-- ==========================================
+-- BLOQUE 1: DDL (ESTRUCTURA)
+-- ==========================================
+
+-- DDL: Creación de la tabla principal
+CREATE TABLE IF NOT EXISTS Historial_de_Multas_reportados_en_el_SIMIT (
+    VIGENCIA INTEGER,
+    PLACA TEXT,
+    FECHA_MULTA DATE,
+    VALOR_MULTA REAL,
+    DEPARTAMENTO TEXT,
+    CIUDAD TEXT,
+    PAGADO_SI_NO TEXT
+);
+
+-- ==========================================
+-- BLOQUE 2: DML Y LIMPIEZA
+-- ==========================================
+
+-- DML: Inserción de prueba (Evidencia de manipulación)
+INSERT INTO Historial_de_Multas_reportados_en_el_SIMIT 
+(VIGENCIA, PLACA, FECHA_MULTA, VALOR_MULTA, DEPARTAMENTO, CIUDAD, PAGADO_SI_NO)
+VALUES (2026, 'ABC123', '2026-05-14', 450000, 'BOGOTA D.C.', 'BOGOTA', 'NO');
+
+-- NORMALIZACIÓN TOTAL: Limpieza de variaciones de texto y mayúsculas (Calidad ISO 25012)
+-- Primero pasamos todo a mayúsculas para evitar problemas de "Bogota" vs "BOGOTA"
+UPDATE Historial_de_Multas_reportados_en_el_SIMIT
+SET CIUDAD = UPPER(CIUDAD);
+
+-- Luego unificamos todas las versiones de la capital a un solo nombre oficial
+UPDATE Historial_de_Multas_reportados_en_el_SIMIT
+SET CIUDAD = 'BOGOTA D.C.'
+WHERE CIUDAD LIKE 'BOGOTA%';
+
+-- ==========================================
+-- BLOQUE 3: CONSULTAS DE VALOR
+-- ==========================================
+
+-- RANKING DE MORA: Agregaciones + Funciones de Ventana
+SELECT 
+    CIUDAD, 
+    DEPARTAMENTO,
+    SUM(VALOR_MULTA) AS DEUDA_TOTAL,
+    RANK() OVER (ORDER BY SUM(VALOR_MULTA) DESC) AS RANKING_MORA
+FROM Historial_de_Multas_reportados_en_el_SIMIT
+WHERE PAGADO_SI_NO = 'NO'
+GROUP BY CIUDAD
+LIMIT 10;
+
+-- VISTA: Anonimización de placas para protección de datos (Ley 1581)
+CREATE VIEW IF NOT EXISTS Vista_Privacidad_SIMIT AS
+SELECT 
+    SUBSTR(PLACA, 1, 3) || '***' AS PLACA_PROTEGIDA, 
+    VALOR_MULTA, 
+    DEPARTAMENTO
+FROM Historial_de_Multas_reportados_en_el_SIMIT;
+
+-- Consulta de la vista
+SELECT * FROM Vista_Privacidad_SIMIT LIMIT 10;
+
+-- SUBCONSULTA: Identificación de casos críticos
+SELECT * 
+FROM Historial_de_Multas_reportados_en_el_SIMIT
+WHERE VALOR_MULTA > (SELECT AVG(VALOR_MULTA) FROM Historial_de_Multas_reportados_en_el_SIMIT)
+LIMIT 10;
