@@ -41,7 +41,10 @@
         </div>
         
         <nav>
-            <a href="#" class="nav-item active" data-tab="inicio">
+            <a href="#" class="nav-item active" data-tab="presentacion">
+                <i class="fa-solid fa-person-chalkboard"></i> Presentación Pitch
+            </a>
+            <a href="#" class="nav-item" data-tab="inicio">
                 <i class="fa-solid fa-house"></i> Visión General
             </a>
             <a href="#" class="nav-item" data-tab="portal">
@@ -73,8 +76,57 @@
     <!-- Main View Window -->
     <main>
         
+        <!-- PESTAÑA 0: PRESENTACIÓN DEL PITCH -->
+        <section id="presentacion" class="tab-content active">
+            <header>
+                <div class="header-pre">Diálogo del Proyecto Integrador Final</div>
+                <h2 class="header-title">Presentación del Pitch — SIMIT Cloud</h2>
+                <p class="header-desc">
+                    Navega secuencialmente por las 9 diapositivas del diálogo oficial. Cada diapositiva incluye las métricas clave, visualizaciones y el guion completo del orador.
+                </p>
+            </header>
+
+            <!-- Slide Viewer -->
+            <div class="slide-viewer">
+                <!-- Progress Bar -->
+                <div class="slide-progress-bar">
+                    <div class="slide-progress-fill" id="slide-progress-fill"></div>
+                </div>
+                <div class="slide-counter" id="slide-counter">Diapositiva 1 de 9</div>
+
+                <!-- Slide Card (Content populated by JS) -->
+                <div class="slide-card" id="slide-card">
+                    <!-- JS renders slide content here -->
+                </div>
+
+                <!-- Navigation -->
+                <div class="slide-nav">
+                    <button class="slide-nav-btn" id="slide-prev" disabled>
+                        <i class="fa-solid fa-chevron-left"></i> Anterior
+                    </button>
+                    <div class="slide-dots" id="slide-dots">
+                        <!-- JS renders dots -->
+                    </div>
+                    <button class="slide-nav-btn primary" id="slide-next">
+                        Siguiente <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Speaker Script -->
+                <div class="speaker-script" id="speaker-script">
+                    <div class="speaker-script-header" id="speaker-script-toggle">
+                        <span><i class="fa-solid fa-microphone"></i> Guion del Orador</span>
+                        <i class="fa-solid fa-chevron-down speaker-script-chevron" id="speaker-chevron"></i>
+                    </div>
+                    <div class="speaker-script-body" id="speaker-script-body">
+                        <p id="speaker-script-text"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- PESTAÑA 1: INICIO / VISIÓN GENERAL -->
-        <section id="inicio" class="tab-content active">
+        <section id="inicio" class="tab-content">
             <header>
                 <div class="header-pre">Proyecto Integrador Final</div>
                 <h2 class="header-title">Arquitectura Híbrida para la Gestión de Comparendos</h2>

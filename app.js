@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initRoiCalculator();
     initArchitectureViewer();
     initRepositoryViewer();
+    initPresentation();
 });
 
 // 1. Navigation Panel
@@ -637,4 +638,365 @@ function initRepositoryViewer() {
 
     // Load SQL by default
     loadFile('sql');
+}
+
+// 7. Pitch Presentation Slideshow
+function initPresentation() {
+    const SLIDES = [
+        {
+            number: 1,
+            tag: 'Diapositiva 1',
+            title: 'Portada y Título — Contexto y Frase Gancho',
+            time: '0:00 – 0:45',
+            metrics: [
+                { value: '> 21.3M', label: 'Vehículos (RUNT)', color: 'blue' },
+                { value: '> 25.2M', label: 'Multas Históricas', color: 'purple' },
+                { value: '$3.000M', label: 'Recaudo Mensual COP', color: 'green' },
+                { value: '1.5M', label: 'Consultas Mensuales', color: 'orange' }
+            ],
+            body: `<p>El sistema SIMIT centraliza toda la información de multas e infracciones de tránsito a nivel nacional en Colombia, administrado por la Federación Colombiana de Municipios.</p>
+<p>Con un parque automotor que supera los <strong>21.3 millones de vehículos</strong> y un histórico de más de <strong>25.2 millones de multas</strong>, el portal mueve aproximadamente <strong>$3.000 millones de pesos al mes</strong> en recaudo.</p>
+<p>A pesar de su importancia crítica, el sistema colapsaba constantemente. Hoy presentamos cómo rediseñamos y migramos el SIMIT a una <strong>arquitectura híbrida serverless en la nube</strong>, erradicando este cuello de botella técnico.</p>`,
+            links: [],
+            script: `"Buenos días. Imaginen esto: un ciudadano ingresa al portal del SIMIT el último día del mes para pagar su multa de tránsito, con la urgencia de renovar su licencia. En el momento en que va a dar clic en el botón de pago, la página se congela y colapsa. El ciudadano desiste y el Estado pierde liquidez inmediata.\n\nEn Colombia, el parque automotor supera los 21.3 millones de vehículos en el RUNT, y el SIMIT centraliza un histórico de más de 25.2 millones de multas, moviendo unos $3.000 millones de pesos al mes en recaudo. A pesar de su importancia crítica, el sistema colapsaba constantemente.\n\nHoy venimos a presentar cómo rediseñamos y migramos el SIMIT a una arquitectura híbrida serverless en la nube, erradicando este cuello de botella técnico y convirtiéndolo en un motor de rentabilidad pública."`
+        },
+        {
+            number: 2,
+            tag: 'Diapositiva 2',
+            title: 'El Problema en Cifras',
+            time: '0:45 – 1:45',
+            metrics: [
+                { value: '> 3.2s', label: 'Latencia JOINs SQL', color: 'red' },
+                { value: '1.5M', label: 'Consultas/mes Bloqueando', color: 'orange' },
+                { value: '3+', label: 'Variantes "Bogotá"', color: 'purple' }
+            ],
+            body: `<p>El problema radica en que el SIMIT tradicional operaba sobre un <strong>único motor relacional</strong> expuesto tanto a la carga transaccional como a las consultas ciudadanas masivas.</p>
+<ul class="slide-points">
+    <li><span class="point-icon">🐌</span> <strong>JOINs lentos:</strong> Consultar una placa implicaba cruzar pesadas tablas de vehículos, multas y geografía. En fechas límite, la concurrencia saturaba las conexiones.</li>
+    <li><span class="point-icon">💸</span> <strong>Caídas del sistema de pagos:</strong> Las consultas masivas bloqueaban el sistema de pagos, traduciéndose en una fuga directa de recaudo para el Estado.</li>
+    <li><span class="point-icon">📊</span> <strong>Duplicados geográficos:</strong> Aparecían variaciones como 'Bogota', 'BOGOTA' o 'Bogota D.C.', arruinando la analítica y generando cobros erróneos.</li>
+</ul>`,
+            links: [],
+            script: `"El problema radica en que el SIMIT tradicional operaba sobre un único motor relacional expuesto tanto a la carga transaccional de los agentes de tránsito como a las 1.5 millones de consultas ciudadanas mensuales. Esto generaba tres fallas críticas de negocio:\n\nPrimero, JOINs lentos ya que consultar una placa implicaba cruzar pesadas tablas de vehículos, multas y geografía. En fechas límite, la concurrencia saturaba las conexiones de la base de datos central.\n\nSegundo: Las consultas masivas bloqueaban el sistema de pagos y se caía, traduciéndose en una fuga directa de recaudo para el Estado.\n\nY tercero, al consolidar información de cientos de municipios sin estándares estrictos, aparecían duplicados del tipo 'Bogota', 'BOGOTA' o 'Bogota D.C.'. Esto arruinaba la analítica y cobraba multas de forma errónea, violando la confianza ciudadana."`
+        },
+        {
+            number: 3,
+            tag: 'Diapositiva 3',
+            title: 'Nuestra Propuesta Técnica — Solución Híbrida',
+            time: '1:45 – 2:30',
+            metrics: [
+                { value: 'SQL', label: 'Core Transaccional (PostgreSQL)', color: 'blue' },
+                { value: 'NoSQL', label: 'Caché Rápida (DynamoDB)', color: 'green' },
+                { value: '< 10ms', label: 'Latencia de Consulta', color: 'cyan' },
+                { value: 'Async', label: 'Sincronización Automática', color: 'purple' }
+            ],
+            body: `<p>Nuestra solución rompe el paradigma a través de una <strong>base de datos híbrida con separación de responsabilidades</strong>:</p>
+<ul class="slide-points">
+    <li><span class="point-icon">🐘</span> <strong>Core Transaccional (SQL):</strong> Las operaciones de pago y registros de infracciones permanecen en PostgreSQL, garantizando robustez y consistencia ACID.</li>
+    <li><span class="point-icon">⚡</span> <strong>Caché de Lectura Rápida (NoSQL):</strong> Migramos los históricos de infracciones a un modelo documental en MongoDB / DynamoDB usando el patrón de Documento Anidado.</li>
+    <li><span class="point-icon">🔄</span> <strong>Sincronización Asíncrona:</strong> Si hay un pago en PostgreSQL, este actualiza la caché de manera asíncrona. La ciudadanía consulta a velocidad récord sin tocar el motor de pagos.</li>
+</ul>`,
+            links: [
+                { text: 'Ver Arquitectura Interactiva', icon: 'fa-network-wired', tab: 'inicio', color: '' }
+            ],
+            script: `"Nuestra solución rompe este paradigma a través de una base de datos híbrida con separación de responsabilidades:\n\nEl Core Transaccional (SQL): Donde las operaciones de pago y registros de infracciones permanecen en PostgreSQL, garantizando la robustez y consistencia de las propiedades ACID.\n\nLa Caché de Lectura Rápida (NoSQL): donde migramos los históricos de infracciones a un modelo documental en MongoDB / DynamoDB usando el patrón de Documento Anidado.\n\nAl consultar una placa, el portal web ya no cruza tablas en el motor SQL. Accede de forma directa a la caché NoSQL. Si hay un registro nuevo o un pago en PostgreSQL, este actualiza la caché de manera asíncrona. Así, la ciudadanía consulta a velocidad récord sin tocar el motor de pagos."`
+        },
+        {
+            number: 4,
+            tag: 'Diapositiva 4',
+            title: 'Modelado SQL y Calidad de Datos',
+            time: '2:30 – 3:30',
+            metrics: [
+                { value: 'ISO 25012', label: 'Estándar de Calidad', color: 'blue' },
+                { value: 'Ley 1581', label: 'Enmascaramiento (MIK***)', color: 'orange' },
+                { value: '$3.47M', label: 'Mora Bogotá (muestra)', color: 'red' },
+                { value: 'RANK()', label: 'Función Ventana SQL', color: 'purple' }
+            ],
+            body: `<p>Para la ejecución, primero estructuramos el modelo relacional en PostgreSQL bajo <strong>Reglas de Negocio</strong>:</p>
+<ul class="slide-points">
+    <li><span class="point-icon">🧪</span> <strong>Calidad de Datos (ISO/IEC 25012):</strong> Scripts DML que estandarizan geográficamente los municipios con sentencias UPDATE, convirtiendo nombres a mayúsculas y eliminando duplicados.</li>
+    <li><span class="point-icon">🔒</span> <strong>Privacidad (Ley 1581):</strong> Enmascaramos la información sensible mediante la Vista_Privacidad_SIMIT, ocultando los últimos tres caracteres de la placa (ej. 'MIK***').</li>
+    <li><span class="point-icon">📈</span> <strong>Toma de Decisiones:</strong> Consulta analítica avanzada con RANK() OVER para rankear las ciudades con mayor cartera morosa, descubriendo que <strong>Bogotá lidera con $3.47 millones en la muestra</strong>.</li>
+</ul>`,
+            links: [
+                { text: 'Abrir Portal Ciudadano', icon: 'fa-magnifying-glass', tab: 'portal', color: 'green' },
+                { text: 'Ver Módulo Analítico', icon: 'fa-chart-column', tab: 'analitica', color: 'purple' }
+            ],
+            script: `"Para la ejecución, primero estructuramos el modelo relacional en PostgreSQL bajo Reglas de Negocio:\n\nPrimero Garantizamos Calidad de Datos (ISO/IEC 25012): Implementando scripts DML que estandarizan geográficamente los municipios. Con sentencias UPDATE, convertimos los nombres a mayúsculas y unificamos cualquier variación, eliminando duplicados.\n\nTambién Protegemos la Privacidad (Ley 1581): Enmascaramos la información sensible mediante la Vista_Privacidad_SIMIT, aplicando un operador para ocultar los últimos tres caracteres de la placa de los infractores (ej. 'ABC***'). Esto permite procesar estadísticas geográficas sin revelar la identidad de los ciudadanos.\n\nY Para la toma de decisiones: Diseñamos una consulta analítica avanzada usando la función de ventana RANK() OVER. Esto nos permitió rankear las ciudades con mayor cartera morosa, descubriendo que Bogotá lidera el ranking con $3.47 millones en la muestra, identificando exactamente dónde priorizar las amnistías de cobro."`
+        },
+        {
+            number: 5,
+            tag: 'Diapositiva 5',
+            title: 'Modelado NoSQL y Pipelines de Agregación',
+            time: '3:30 – 4:15',
+            metrics: [
+                { value: '_id: placa', label: 'Documento Anidado', color: 'green' },
+                { value: '$unwind', label: 'Descomponer Array', color: 'cyan' },
+                { value: '$match', label: 'Filtrar No Pagadas', color: 'orange' },
+                { value: '$group', label: 'Agrupar por Depto.', color: 'purple' }
+            ],
+            body: `<p>En el módulo NoSQL, transformamos la estructura plana relacional en un diseño de <strong>Documentos Anidados en MongoDB</strong>, donde la placa es el identificador único (<code>_id</code>).</p>
+<p>Cada documento almacena los datos globales del vehículo, un booleano de deuda activa y un array con el historial de sus multas.</p>
+<ul class="slide-points">
+    <li><span class="point-icon">📦</span> Pipeline de agregación: <strong>$unwind</strong> para descomponer el array de multas.</li>
+    <li><span class="point-icon">🔍</span> <strong>$match</strong> para filtrar las no pagadas.</li>
+    <li><span class="point-icon">📊</span> <strong>$group</strong> para sumar el valor adeudado por cada departamento.</li>
+</ul>
+<p>El resultado es un cálculo inmediato de la cartera por cobrar nacional con un <strong>impacto mínimo en infraestructura</strong>.</p>`,
+            links: [
+                { text: 'Ver Scripts NoSQL', icon: 'fa-folder-open', tab: 'repositorio', color: 'purple' }
+            ],
+            script: `"En el módulo NoSQL, transformamos la estructura plana relacional en un diseño de Documentos Anidados en MongoDB, donde la placa es el identificador único (_id). Cada documento almacena los datos globales del vehículo, un booleano de deuda activa y un array con el historial de sus multas.\n\nPara la analítica financiera del negocio ya no necesitamos hacer cruces de tablas, sino que ejecutamos un pipeline de agregación aplicando $unwind para descomponer el array de multas, filtramos las no pagadas con $match, y agrupamos con $group para sumar el valor adeudado por cada departamento.\n\nEl resultado es un cálculo inmediato de la cartera por cobrar nacional con un impacto mínimo en infraestructura."`
+        },
+        {
+            number: 6,
+            tag: 'Diapositiva 6',
+            title: 'Arquitectura de Nube en AWS',
+            time: '4:15 – 5:00',
+            metrics: [
+                { value: 'S3', label: 'Data Lake Histórico', color: 'blue' },
+                { value: 'Lambda', label: 'ETL + Consultas', color: 'orange' },
+                { value: 'RDS', label: 'PostgreSQL Multi-AZ', color: 'blue' },
+                { value: 'DynamoDB', label: 'Caché NoSQL', color: 'green' },
+                { value: 'API GW', label: 'Enrutador Seguro', color: 'purple' },
+                { value: 'IAM', label: 'Privilegios Mínimos', color: 'cyan' }
+            ],
+            body: `<p>Desplegamos esta solución en una arquitectura <strong>100% Serverless sobre AWS</strong>:</p>
+<ul class="slide-points">
+    <li><span class="point-icon">📁</span> El administrador de la FCM carga los reportes CSV en <strong>Amazon S3</strong>.</li>
+    <li><span class="point-icon">⚙️</span> Esto activa automáticamente una función <strong>AWS Lambda</strong> que limpia los datos, registrando las transacciones en <strong>RDS PostgreSQL Multi-AZ</strong> y poblando la caché analítica en <strong>Amazon DynamoDB</strong>.</li>
+    <li><span class="point-icon">🌐</span> Cuando el ciudadano consulta su placa, la petición pasa por <strong>Amazon API Gateway</strong> hacia una Lambda de consulta que extrae el registro de DynamoDB.</li>
+    <li><span class="point-icon">🛡️</span> Seguridad administrada con <strong>AWS IAM</strong> (privilegios mínimos), <strong>Secrets Manager</strong> (contraseñas encriptadas) y <strong>CloudWatch</strong> (monitoreo en tiempo real).</li>
+</ul>`,
+            links: [
+                { text: 'Ver Diagrama Interactivo', icon: 'fa-network-wired', tab: 'inicio', color: '' }
+            ],
+            script: `"Desplegamos esta solución en una arquitectura 100% Serverless sobre AWS.\n\nEl administrador de la FCM carga los reportes CSV de las secretarías de tránsito en Amazon S3. Esto activa de forma automática una función AWS Lambda que limpia los datos, registrando las transacciones en RDS PostgreSQL Multi-AZ y poblando la caché analítica en Amazon DynamoDB.\n\nCuando el ciudadano consulta su placa, la petición pasa por Amazon API Gateway hacia una Lambda de consulta que extrae el registro de DynamoDB.\n\nToda la seguridad se administra mediante roles estrictos de AWS IAM con privilegios mínimos, y las contraseñas críticas se encriptan con AWS Secrets Manager, monitoreando todo en tiempo real con Amazon CloudWatch."`
+        },
+        {
+            number: 7,
+            tag: 'Diapositiva 7',
+            title: 'Marco Legal, Ética y Calidad',
+            time: '5:00 – 6:00',
+            metrics: [
+                { value: 'Ley 1581', label: 'Protección Datos', color: 'blue' },
+                { value: 'Ley 1266', label: 'Habeas Data', color: 'purple' },
+                { value: 'ISO 27001', label: 'Seguridad Info.', color: 'green' },
+                { value: 'ISO 25012', label: 'Calidad Datos', color: 'orange' }
+            ],
+            body: `<ul class="slide-points">
+    <li><span class="point-icon">⚖️</span> <strong>Ley 1581 de 2012:</strong> Cumplimiento estricto de Protección de Datos Personales, minimizando el riesgo de reidentificación indirecta con el enmascaramiento de placas.</li>
+    <li><span class="point-icon">📋</span> <strong>Ley 1266 Habeas Data:</strong> La información financiera y de deudas es veraz, exacta y actualizada inmediatamente tras un pago.</li>
+    <li><span class="point-icon">🛡️</span> Estándares <strong>ISO/IEC 27001</strong> para seguridad de la información y <strong>ISO/IEC 25012</strong> para calidad de datos.</li>
+    <li><span class="point-icon">⚠️</span> <strong>Reto Ético:</strong> Mitigamos el sesgo geográfico. El modelo exige cruzar cifras de mora con densidad poblacional e infraestructura vial para evitar estigmatizar municipios.</li>
+    <li><span class="point-icon">🔍</span> <strong>Explicabilidad Algorítmica:</strong> Todo ciudadano tiene derecho a conocer exactamente qué multas componen su deuda consolidada.</li>
+</ul>`,
+            links: [
+                { text: 'Explorar Marco Legal', icon: 'fa-scale-balanced', tab: 'legal', color: 'purple' }
+            ],
+            script: `"A nivel Legal: Damos estricto cumplimiento a la Ley 1581 de 2012 de Protección de Datos Personales, minimizando el riesgo de reidentificación indirecta con el enmascaramiento de placas. Asimismo, cumplimos con la Ley 1266 de Habeas Data, garantizando que la información financiera y de deudas sea veraz, exacta y actualizada inmediatamente tras un pago.\n\nNos basamos en ISO/IEC 27001 para seguridad de la información y en ISO/IEC 25012 para calidad de datos.\n\nEl Reto Ético: Mitigamos el sesgo geográfico. La analítica cruda puede estigmatizar a ciertos municipios como 'altamente morosos'. Nuestro modelo exige cruzar estas cifras con la densidad poblacional y la infraestructura de control vial para evitar sesgos discriminatorios.\n\nAdemás, garantizamos la Explicabilidad Algorítmica: todo ciudadano tiene derecho a conocer exactamente qué multas componen su deuda consolidada."`
+        },
+        {
+            number: 8,
+            tag: 'Diapositiva 8',
+            title: 'Costeo Cloud y Análisis de ROI',
+            time: '6:00 – 6:40',
+            metrics: [
+                { value: '$56.4M', label: 'OPEX Anual COP', color: 'blue' },
+                { value: '52%', label: 'Carga Prestacional', color: 'purple' },
+                { value: '$360M', label: 'Recaudo Rescatado/Año', color: 'green' },
+                { value: '537%', label: 'ROI Conservador', color: 'orange' }
+            ],
+            body: `<p><strong>¿Es esto viable financieramente? La respuesta es un rotundo sí.</strong></p>
+<p>El <strong>OPEX Anual es de $56.4 millones de pesos COP</strong>. Esto incluye la infraestructura de AWS (con el 19% de IVA de servicios digitales en Colombia) y el talento humano de un Ingeniero Cloud de medio tiempo (con toda su carga prestacional y seguridad social obligatoria del 52%).</p>
+<p>El Retorno de Inversión es excepcional: Con un recaudo nacional de <strong>$3.000 millones de pesos al mes</strong>, si nuestro portal de alta disponibilidad evita caídas y rescata apenas el <strong>1% de los pagos</strong> que antes se frustraban por downtime, ingresaremos <strong>$360 millones al año adicionales</strong>, lo que representa un <strong>ROI del 537%</strong> en el escenario más conservador.</p>`,
+            links: [
+                { text: 'Abrir Calculadora Interactiva', icon: 'fa-calculator', tab: 'calculadora', color: 'green' }
+            ],
+            script: `"Pero, ¿es esto viable financieramente? La respuesta es un rotundo sí.\n\nEl OPEX Anual es de $56.4 millones de pesos COP. Esto incluye la infraestructura de AWS (con el 19% de IVA de servicios digitales en Colombia) y el talento humano de un Ingeniero Cloud de medio tiempo (con toda su carga prestacional y seguridad social obligatoria del 52%).\n\nEl Retorno de Inversión es excepcional: Con un recaudo nacional de $3.000 millones de pesos al mes, si nuestro portal de alta disponibilidad evita caídas y rescata apenas el 1% de los pagos que antes se frustraban por downtime, ingresaremos $360 millones al año adicionales, lo que representa un ROI del 537% en el escenario más conservador."`
+        },
+        {
+            number: 9,
+            tag: 'Diapositiva 9',
+            title: 'Roadmap y Conclusión — Cierre',
+            time: '6:40 – 7:00',
+            metrics: [
+                { value: 'SQL ✓', label: 'Modelado Relacional', color: 'blue' },
+                { value: 'NoSQL ✓', label: 'Escalabilidad Documental', color: 'green' },
+                { value: 'AWS ✓', label: 'Nube Serverless', color: 'orange' },
+                { value: '537%', label: 'ROI Comprobado', color: 'purple' }
+            ],
+            body: `<p>En conclusión, logramos integrar <strong>todos los conocimientos de bases de datos del semestre</strong> en una solución real de impacto nacional:</p>
+<ul class="slide-points">
+    <li><span class="point-icon">✅</span> Desde el <strong>modelado conceptual</strong> y la normalización SQL de calidad.</li>
+    <li><span class="point-icon">✅</span> Pasando por la <strong>escalabilidad NoSQL</strong> con documentos anidados.</li>
+    <li><span class="point-icon">✅</span> Hasta una <strong>nube serverless</strong>, legalmente impecable y financieramente ganadora.</li>
+</ul>
+<p style="margin-top: 1rem; font-size: 1.05rem; color: var(--text-primary); font-weight: 600; font-style: italic;">"La tecnología no solo debe almacenar datos; debe generar valor social y eficiencia pública. Nuestra arquitectura está lista para transformar el SIMIT."</p>
+<p style="margin-top: 0.75rem; color: var(--text-secondary);">Muchísimas gracias. Quedamos abiertos a sus preguntas de negocio y técnicas. 🎤</p>`,
+            links: [
+                { text: 'Ver Visión General', icon: 'fa-house', tab: 'inicio', color: '' },
+                { text: 'Explorar Portal', icon: 'fa-magnifying-glass', tab: 'portal', color: 'green' },
+                { text: 'Ver Calculadora ROI', icon: 'fa-calculator', tab: 'calculadora', color: 'purple' }
+            ],
+            script: `"En conclusión, logramos integrar todos los conocimientos de bases de datos del semestre en una solución real de impacto nacional: desde el modelado conceptual y la normalización SQL de calidad, pasando por la escalabilidad NoSQL, hasta una nube serverless, legalmente impecable y financieramente ganadora.\n\nLa tecnología no solo debe almacenar datos; debe generar valor social y eficiencia pública. Nuestra arquitectura está lista para transformar el SIMIT.\n\nMuchísimas gracias. Quedamos abiertos a sus preguntas de negocio y técnicas."`
+        }
+    ];
+
+    let currentSlide = 0;
+    const totalSlides = SLIDES.length;
+
+    const slideCard = document.getElementById('slide-card');
+    const slideCounter = document.getElementById('slide-counter');
+    const progressFill = document.getElementById('slide-progress-fill');
+    const prevBtn = document.getElementById('slide-prev');
+    const nextBtn = document.getElementById('slide-next');
+    const dotsContainer = document.getElementById('slide-dots');
+    const scriptText = document.getElementById('speaker-script-text');
+    const scriptPanel = document.getElementById('speaker-script');
+    const scriptToggle = document.getElementById('speaker-script-toggle');
+
+    // Build dots
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.className = 'slide-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Ir a diapositiva ${i + 1}`);
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+    }
+
+    // Toggle speaker script
+    scriptToggle.addEventListener('click', () => {
+        scriptPanel.classList.toggle('open');
+    });
+
+    // Navigation buttons
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        const presTab = document.getElementById('presentacion');
+        if (!presTab || !presTab.classList.contains('active')) return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (currentSlide > 0) goToSlide(currentSlide - 1);
+        }
+    });
+
+    function goToSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+        currentSlide = index;
+        renderSlide();
+    }
+
+    function renderSlide() {
+        const s = SLIDES[currentSlide];
+
+        // Update counter & progress
+        slideCounter.textContent = `Diapositiva ${currentSlide + 1} de ${totalSlides}`;
+        progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+        // Update dots
+        dotsContainer.querySelectorAll('.slide-dot').forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentSlide);
+        });
+
+        // Update nav buttons
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === totalSlides - 1;
+        nextBtn.innerHTML = currentSlide === totalSlides - 1
+            ? '🎤 Fin <i class="fa-solid fa-check"></i>'
+            : 'Siguiente <i class="fa-solid fa-chevron-right"></i>';
+
+        // Build metrics HTML
+        let metricsHtml = '';
+        if (s.metrics && s.metrics.length > 0) {
+            metricsHtml = '<div class="slide-metrics">';
+            s.metrics.forEach(m => {
+                metricsHtml += `
+                    <div class="slide-metric">
+                        <div class="metric-value ${m.color}">${m.value}</div>
+                        <div class="metric-label">${m.label}</div>
+                    </div>`;
+            });
+            metricsHtml += '</div>';
+        }
+
+        // Build links HTML
+        let linksHtml = '';
+        if (s.links && s.links.length > 0) {
+            linksHtml = '<div style="margin-top: 1rem;">';
+            s.links.forEach(l => {
+                linksHtml += `<button class="slide-link-btn ${l.color}" data-goto-tab="${l.tab}">
+                    <i class="fa-solid ${l.icon}"></i> ${l.text}
+                </button>`;
+            });
+            linksHtml += '</div>';
+        }
+
+        // Render slide
+        slideCard.innerHTML = `
+            <div class="slide-header">
+                <div class="slide-number">${s.tag}</div>
+                <div class="slide-title">${s.title}</div>
+                <div class="slide-time"><i class="fa-regular fa-clock"></i> ${s.time}</div>
+            </div>
+            ${metricsHtml}
+            <div class="slide-body">
+                ${s.body}
+                ${linksHtml}
+            </div>
+        `;
+
+        // Bind cross-tab link buttons
+        slideCard.querySelectorAll('[data-goto-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.getAttribute('data-goto-tab');
+                switchToTab(targetTab);
+            });
+        });
+
+        // Update speaker script
+        scriptText.textContent = s.script;
+
+        // Re-trigger card animation
+        slideCard.style.animation = 'none';
+        slideCard.offsetHeight; // reflow
+        slideCard.style.animation = 'fadeIn 0.35s ease-out';
+    }
+
+    function switchToTab(tabName) {
+        const navItems = document.querySelectorAll('.nav-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        navItems.forEach(nav => {
+            nav.classList.remove('active');
+            if (nav.getAttribute('data-tab') === tabName) {
+                nav.classList.add('active');
+            }
+        });
+
+        tabContents.forEach(content => {
+            content.classList.remove('active');
+            if (content.id === tabName) {
+                content.classList.add('active');
+            }
+        });
+
+        // Trigger chart re-renders if needed
+        if (tabName === 'analitica') setTimeout(updateAnalyticsCharts, 100);
+        if (tabName === 'calculadora') setTimeout(updateRoiCalculations, 100);
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initial render
+    renderSlide();
+    // Open script panel by default
+    scriptPanel.classList.add('open');
 }
